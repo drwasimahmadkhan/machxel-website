@@ -64,7 +64,7 @@ To switch on deployment, add these in GitHub under
 | `FTP_SERVER` | secret | `ftp.machxel.com` |
 | `FTP_USERNAME` | secret | the cPanel FTP account |
 | `FTP_PASSWORD` | secret | its password |
-| `FTP_SERVER_DIR` | variable (optional) | `public_html/` (default) |
+| `FTP_SERVER_DIR` | variable (optional) | `./` (default): the folder the FTP account opens in. Use `public_html/` only if your FTP login opens one level above the website |
 | `SITE_URL` | variable (optional) | `https://machxel.com`, for the after-deploy check |
 
 Until the secrets exist the deploy step is skipped and the tests still run.

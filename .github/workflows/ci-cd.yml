@@ -7,7 +7,7 @@
 #   secrets:   FTP_SERVER      e.g. ftp.machxel.com
 #              FTP_USERNAME    cPanel FTP account
 #              FTP_PASSWORD    its password
-#   variables: FTP_SERVER_DIR  folder on the server, default public_html/
+#   variables: FTP_SERVER_DIR  folder on the server, default ./ (the FTP account's own folder = the website)
 #              SITE_URL        live address for the after-deploy check, e.g. https://machxel.com
 # Until the secrets exist, the deploy job is skipped and everything else still runs.
 
@@ -116,7 +116,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
           # never upload tooling, and never touch the mail password file on the server
           exclude: |
             **/.git*
