@@ -1,0 +1,10 @@
+# Private mail settings (SMTP password) — never commit these
+php/mail-config.php
+machxel-mail-config.php
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

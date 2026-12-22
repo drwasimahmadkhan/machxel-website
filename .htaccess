@@ -1,0 +1,56 @@
+# =====================================================================
+# MachXel Technologies: security settings for Apache hosting (cPanel etc.)
+# Needs Apache 2.4 with mod_headers and mod_rewrite (standard on cPanel).
+# =====================================================================
+
+# No folder listings, no server version in error pages
+Options -Indexes
+ServerSignature Off
+
+# Friendly error page for missing URLs
+ErrorDocument 404 /404.html
+
+# ---------- Force HTTPS (skipped on localhost so XAMPP still works) ----------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ---------- Security headers ----------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vj7oIMwzK8+Lj7eGcQR2GduOlUbmrO+Jhto9QcPW1y4=' 'sha256-araGxE7guO/fLcCT2YoRsNTmVdq9FiDSdLXDO6d/Sww='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; frame-ancestors 'none'"
+  # HSTS only over HTTPS (start with 1 year; add 'preload' later if you want)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+</IfModule>
+
+# ---------- Block hidden and sensitive files ----------
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(md|log|bak|backup|old|orig|save|swp|tmp|sql|sqlite|db|env|ini|conf|config|sh|zip|tar|gz|tgz|rar|7z|lock|yml|yaml|dist|psd)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(mail-config\.php|machxel-mail-config\.php|composer\.(json|lock)|package(-lock)?\.json|README.*)$">
+  Require all denied
+</FilesMatch>
+
+# ---------- Caching for static assets ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>

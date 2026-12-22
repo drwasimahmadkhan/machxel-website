@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vj7oIMwzK8+Lj7eGcQR2GduOlUbmrO+Jhto9QcPW1y4=' 'sha256-araGxE7guO/fLcCT2YoRsNTmVdq9FiDSdLXDO6d/Sww='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Work at MachXel Technologies | Case Studies in ERP, Agentic AI &amp; Software</title>
+  <meta name="description" content="Case studies from MachXel Technologies: ERP integration, agentic AI, LLM apps, machine learning, web & mobile products, and intelligent automation.">
+  <meta name="theme-color" content="#08080A">
+  <script>
+    /* apply the saved / system theme before first paint (no flash) */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('mx-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#F4F2EE' : '#08080A');
+    })();
+  </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+  <!-- Three.js import map (ES modules from jsDelivr) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+    },
+    "integrity": {
+      "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/mx.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Fixed WebGL stage -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="MachXel Technologies home">
+        <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56">
+        <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56">
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html" class="is-active" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        </button>
+        <a href="contact.html" class="btn btn--primary btn--sm magnetic">Start a project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="index.html">Home <small>01</small></a>
+    <a href="services.html">Services <small>02</small></a>
+    <a href="work.html">Work <small>03</small></a>
+    <a href="about.html">About <small>04</small></a>
+    <a href="contact.html">Contact <small>05</small></a>
+  </nav>
+
+  <div class="page">
+  <main id="main">
+    <section class="page-hero" data-hue="violet" data-scene="pagehero">
+      <div class="hero-media" aria-hidden="true"><div class="hero-grid-lines"></div></div>
+      <div class="container">
+        <span class="kicker reveal">Case studies</span>
+        <h1 data-split>Work that ships <em>and pays for itself.</em></h1>
+        <p class="lede reveal">A selection of projects across ERP integration, agentic AI, machine learning, and modern software. Filter by what matters to you.</p>
+      </div>
+    </section>
+
+    <section class="work" data-hue="teal" data-scene="top" aria-label="Case studies">
+      <div class="container">
+        <div class="work-filters reveal" id="workFilters" role="group" aria-label="Filter case studies">
+          <button type="button" class="is-active" aria-pressed="true" data-filter="all">All work</button>
+          <button type="button" aria-pressed="false" data-filter="erp">ERP</button>
+          <button type="button" aria-pressed="false" data-filter="ai">Agentic &amp; GenAI</button>
+          <button type="button" aria-pressed="false" data-filter="ml">ML &amp; Data</button>
+          <button type="button" aria-pressed="false" data-filter="web">Web &amp; SaaS</button>
+          <button type="button" aria-pressed="false" data-filter="mobile">Mobile</button>
+          <button type="button" aria-pressed="false" data-filter="automation">Automation</button>
+        </div>
+      </div>
+
+      <!-- Image-based portfolio rail (full-bleed) -->
+      <div class="ring-stage" id="ring" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Case studies. Drag, swipe or use the arrow keys to spin.">
+        <div class="ring-floor" aria-hidden="true"></div>
+        <div class="ring">
+        <article class="case glare" data-cat="erp">
+          <div class="case-media">
+            <img src="assets/img/dashboard.jpg" alt="ERP analytics dashboard" loading="lazy">
+            <span class="case-cat">ERP</span>
+            <span class="case-yr">2026</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Halcyon Logistics</span>
+            <h3>SAP → e-commerce unification</h3>
+            <p>Real-time inventory and order sync between SAP S/4HANA and three storefronts, replacing 20 hours of manual exports a week.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="ai">
+          <div class="case-media">
+            <img src="assets/img/robot.jpg" alt="Agentic AI support agents" loading="lazy">
+            <span class="case-cat">Agentic AI</span>
+            <span class="case-yr">2026</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Northgate Fintech</span>
+            <h3>Autonomous support agents</h3>
+            <p>A multi-agent system that triages, resolves, and escalates tickets, with human approval on refunds and exceptions.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="mobile">
+          <div class="case-media">
+            <img src="assets/img/mobile.jpg" alt="Field service mobile app" loading="lazy">
+            <span class="case-cat">Mobile + AI</span>
+            <span class="case-yr">2025</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Brightline Health</span>
+            <h3>Field-service app with on-device vision</h3>
+            <p>Technicians photograph equipment on site; on-device ML classifies faults and pre-fills work orders, fully offline.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="ml">
+          <div class="case-media">
+            <img src="assets/img/analytics.jpg" alt="Demand forecasting visualisation" loading="lazy">
+            <span class="case-cat">ML &amp; Data</span>
+            <span class="case-yr">2025</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Orbit Retail</span>
+            <h3>Retail demand-forecasting engine</h3>
+            <p>Machine learning pipeline forecasting demand across 400 stores, retrained weekly with full MLOps monitoring.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="web">
+          <div class="case-media">
+            <img src="assets/img/code.jpg" alt="Multi-tenant SaaS platform" loading="lazy">
+            <span class="case-cat">Web &amp; SaaS</span>
+            <span class="case-yr">2024</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Meridian Bank</span>
+            <h3>Multi-tenant analytics SaaS</h3>
+            <p>Custom platform with row-level tenant isolation, real-time streaming, and a self-serve billing layer.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="automation">
+          <div class="case-media">
+            <img src="assets/img/circuit.jpg" alt="Document automation pipeline" loading="lazy">
+            <span class="case-cat">Intelligent Automation</span>
+            <span class="case-yr">2025</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Northwind Freight</span>
+            <h3>Logistics document automation</h3>
+            <p>OCR + LLM pipeline that extracts, validates, and posts shipping documents straight into the ERP.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="erp">
+          <div class="case-media">
+            <img src="assets/img/dashboard.jpg" alt="ERP dashboard" loading="lazy">
+            <span class="case-cat">ERP Migration</span>
+            <span class="case-yr">2024</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Arclight Health</span>
+            <h3>Oracle E-Business → Fusion migration</h3>
+            <p>Zero-downtime cutover plan, custom migration middleware, and a parallel-run period with automated reconciliation.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="ai">
+          <div class="case-media">
+            <img src="assets/img/abstract.jpg" alt="RAG knowledge assistant" loading="lazy">
+            <span class="case-cat">LLM / GenAI</span>
+            <span class="case-yr">2024</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Stark &amp; Vale LLP</span>
+            <h3>RAG knowledge assistant for a law firm</h3>
+            <p>Secure, citation-backed chat over 30 years of case files and policy documents, deployed in six weeks.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="web">
+          <div class="case-media">
+            <img src="assets/img/mobile.jpg" alt="Mobile storefront" loading="lazy">
+            <span class="case-cat">Web &amp; SaaS</span>
+            <span class="case-yr">2023</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Fieldnote</span>
+            <h3>Headless e-commerce platform</h3>
+            <p>High-traffic storefront on a modern stack, connected to Dynamics 365 and a custom fulfillment engine.</p>
+          </div>
+        </article>
+      </div>
+      </div>
+
+      <div class="container">
+        <div class="rail-foot">
+          <div class="ring-counter" aria-live="polite"><b id="ringNow">01</b> / <span id="ringTotal">06</span></div>
+          <div class="rail-progress" aria-hidden="true"><i id="railBar"></i></div>
+          <div class="rail-nav">
+            <button type="button" class="rail-btn" data-dir="-1" aria-label="Previous case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" class="rail-btn" data-dir="1" aria-label="Next case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="sec cta-sec" data-hue="rose" data-scene="cta">
+      <div class="container">
+        <div class="has-bg cta-band glare reveal">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/workspace.jpg" alt="" loading="lazy"></div>
+          <span class="kicker">Want results like these?</span>
+          <h2 data-split>Every project starts with a <em class="serif-it">free discovery call.</em></h2>
+          <p>Tell us where it hurts, whether that's slow processes, disconnected systems, or ideas that need building.</p>
+          <div class="row-cta">
+            <a href="contact.html" class="btn btn--white btn--lg magnetic">Start a conversation
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand brand--footer" aria-label="MachXel Technologies home">
+            <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56">
+            <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56">
+          </a>
+          <p>An IT &amp; AI software company building enterprise systems, agentic AI, and modern products for ambitious businesses worldwide.</p>
+          <ul class="tag-line" aria-label="Technologies">
+            <li>SAP</li><li>Oracle</li><li>Agentic AI</li><li>LLM / RAG</li><li>K8s</li><li>React</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="work.html">Case studies</a></li>
+            <li><a href="index.html#process">Our process</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html#erp">ERP Integration</a></li>
+            <li><a href="services.html#agentic">Agentic AI</a></li>
+            <li><a href="services.html#genai">LLM &amp; GenAI</a></li>
+            <li><a href="services.html#web">Web &amp; SaaS</a></li>
+            <li><a href="services.html#mobile">Mobile Apps</a></li>
+            <li><a href="services.html#cloud">Cloud &amp; Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:info@machxel.com">info@machxel.com</a></li>
+            <li><a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer" aria-label="MachXel Technologies on LinkedIn (opens in a new tab)">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">MachXel</div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> MachXel Technologies. All rights reserved.</span>
+        <span class="time" id="footerClock" aria-label="Local time">--:-- PKT</span>
+        <button class="to-top magnetic" id="toTop">Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+  </div><!-- /.page -->
+
+  <!-- Libraries (order matters: GSAP → ScrollTrigger → Lenis → site scripts) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/mx-ui.js"></script>
+  <script type="module" src="js/mx-scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vj7oIMwzK8+Lj7eGcQR2GduOlUbmrO+Jhto9QcPW1y4=' 'sha256-araGxE7guO/fLcCT2YoRsNTmVdq9FiDSdLXDO6d/Sww='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>About Us at MachXel Technologies | The Team Behind the Systems</title>
+  <meta name="description" content="Meet MachXel Technologies: a team of IT engineers, AI specialists, data scientists, and product designers building software that runs modern businesses.">
+  <meta name="theme-color" content="#08080A">
+  <script>
+    /* apply the saved / system theme before first paint (no flash) */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('mx-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#F4F2EE' : '#08080A');
+    })();
+  </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+  <!-- Three.js import map (ES modules from jsDelivr) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+    },
+    "integrity": {
+      "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/mx.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Fixed WebGL stage -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="MachXel Technologies home">
+        <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56">
+        <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56">
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html" class="is-active" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        </button>
+        <a href="contact.html" class="btn btn--primary btn--sm magnetic">Start a project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="index.html">Home <small>01</small></a>
+    <a href="services.html">Services <small>02</small></a>
+    <a href="work.html">Work <small>03</small></a>
+    <a href="about.html">About <small>04</small></a>
+    <a href="contact.html">Contact <small>05</small></a>
+  </nav>
+
+  <div class="page">
+  <main id="main">
+    <section class="page-hero about-hero" data-hue="amber" data-scene="pagehero">
+      <div class="hero-media" aria-hidden="true"><div class="hero-grid-lines"></div></div>
+      <div class="container">
+        <span class="kicker reveal">About MachXel Technologies</span>
+        <h1 data-split>Software that is <em>useful, honest, and yours.</em></h1>
+        <p class="lede reveal">Founded on a simple frustration: too many IT and AI projects end as impressive demos or disconnected pilots. We deliver systems that ship, integrate, and hold up in production.</p>
+      </div>
+      <div class="spin-badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="badgePath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#badgePath">MachXel Technologies · Since 2019 · 14 countries ·</textPath></text></svg>
+        <span class="spin-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="sec story" data-hue="coral" data-scene="edgeR" aria-label="Our story">
+      <div class="container story-grid">
+        <div>
+          <span class="kicker reveal">Our story</span>
+          <h2 data-split style="margin:1.2rem 0 1.4rem">From a two-person lab to a global product team.</h2>
+          <div class="reveal">
+            <p style="color:var(--muted)">MachXel started as a small engineering studio helping businesses turn IT and machine learning ideas into working software. The same discipline soon served retailers, banks, healthcare providers, and logistics companies across the world.</p>
+            <p style="margin-top:1rem;color:var(--muted)">Today we are a distributed team of IT engineers, AI specialists, data scientists, and designers working across time zones with one shared rule: every sprint ends with something a user can touch.</p>
+          </div>
+          <div class="about-stats gauges reveal">
+            <div class="cell" style="--pct:1"><svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="52"/><circle class="g-bar" cx="60" cy="60" r="52"/></svg><div class="val"><span class="counter" data-target="2019">0</span></div><p>Founded</p></div>
+            <div class="cell" style="--pct:.72"><svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="52"/><circle class="g-bar" cx="60" cy="60" r="52"/></svg><div class="val"><span class="counter" data-target="28">0</span>+</div><p>Team members</p></div>
+            <div class="cell" style="--pct:.56"><svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="52"/><circle class="g-bar" cx="60" cy="60" r="52"/></svg><div class="val"><span class="counter" data-target="14">0</span></div><p>Countries served</p></div>
+          </div>
+        </div>
+        <div class="collage">
+          <div class="collage-ring" aria-hidden="true"></div>
+          <figure class="polaroid p1" data-speed="-.10"><img src="assets/img/team-meeting.jpg" alt="MachXel team in a meeting" loading="lazy"><span class="tape" aria-hidden="true"></span></figure>
+          <figure class="polaroid p2" data-speed=".14"><img src="assets/img/workspace.jpg" alt="Developer at work" loading="lazy"><span class="tape" aria-hidden="true"></span></figure>
+          <figure class="polaroid p3" data-speed=".08"><img src="assets/img/team-collab.jpg" alt="Team collaborating on a plan" loading="lazy"><span class="tape" aria-hidden="true"></span></figure>
+          <figure class="polaroid p4" data-speed="-.16"><img src="assets/img/office.jpg" alt="MachXel office" loading="lazy"><span class="tape" aria-hidden="true"></span></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values: interactive dial -->
+    <section class="sec sec-alt values-sec" data-hue="teal" data-scene="edgeR" aria-label="Values">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">What we stand for</span>
+          <h2 data-split>Principles that shape <em class="serif-it accent">every project.</em></h2>
+        </div>
+        <div class="values-stage reveal" data-values data-k="0">
+          <div class="dial">
+            <svg class="dial-svg" viewBox="0 0 400 400" aria-hidden="true"><circle class="dial-track" cx="200" cy="200" r="160"/><circle class="dial-prog" cx="200" cy="200" r="160"/><circle class="dial-inner" cx="200" cy="200" r="118"/></svg>
+            <div class="dial-center" aria-hidden="true"><span class="dial-num">01</span><span class="dial-of">/ 06</span></div>
+            <div class="dial-orbit">
+              <button type="button" class="dial-node" aria-label="Outcomes over demos" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 4 3 5-7"/></svg></button>
+              <button type="button" class="dial-node" aria-label="Radical transparency" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></button>
+              <button type="button" class="dial-node" aria-label="Responsible AI" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z"/></svg></button>
+              <button type="button" class="dial-node" aria-label="Craft matters" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+              <button type="button" class="dial-node" aria-label="You own it" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
+              <button type="button" class="dial-node" aria-label="Keep learning" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 10-10M2 12h6M2 12a6 6 0 0 0 6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="values-cards" aria-live="polite">
+            <div class="value is-on" data-n="01"><div class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 4 3 5-7"/></svg></div>
+            <h3>Outcomes over demos</h3>
+            <p>We measure success by the metric you care about, hours saved or revenue gained or tickets resolved, not by how clever the system looks.</p></div>
+            <div class="value" data-n="02"><div class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></div>
+            <h3>Radical transparency</h3>
+            <p>Weekly demos, open task boards, and honest estimates. If something is not working, you hear it from us first.</p></div>
+            <div class="value" data-n="03"><div class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z"/></svg></div>
+            <h3>Responsible AI</h3>
+            <p>Privacy by design, bias checks, human oversight, and clear documentation. We build systems people can trust and audit.</p></div>
+            <div class="value" data-n="04"><div class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+            <h3>Craft matters</h3>
+            <p>Clean architecture, tested code, and thoughtful design. Software should be a joy to use and a joy to maintain.</p></div>
+            <div class="value" data-n="05"><div class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+            <h3>You own it</h3>
+            <p>Full IP transfer, your cloud accounts, no proprietary lock-in. We earn the next project; we never trap you into it.</p></div>
+            <div class="value" data-n="06"><div class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 10-10M2 12h6M2 12a6 6 0 0 0 6 6"/></svg></div>
+            <h3>Keep learning</h3>
+            <p>The field moves weekly. Our team dedicates time every sprint to research, experiments, and sharing what we learn.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team: arch portraits -->
+    <section class="sec" data-hue="violet" data-scene="edgeR" aria-label="Leadership">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">Leadership</span>
+          <h2 data-split>The people you will <em class="serif-it accent">actually work with.</em></h2>
+          <p class="lede reveal">No hand-offs to junior teams. The leads you meet on the first call stay on your project until launch.</p>
+        </div>
+        <div class="team-grid arches">
+          <div class="team-card glare reveal"><div class="t-avatar"><img src="assets/img/p1.jpg" alt="Wasim Ahmad" loading="lazy"></div><div class="body"><strong>Wasim Ahmad</strong><span>Founder &amp; CEO</span></div></div>
+          <div class="team-card glare reveal"><div class="t-avatar"><img src="assets/img/p2.jpg" alt="Team member" loading="lazy"></div><div class="body"><strong>Chief Technology Officer</strong><span>ML Engineering &amp; AI</span></div></div>
+          <div class="team-card glare reveal"><div class="t-avatar"><img src="assets/img/p3.jpg" alt="Team member" loading="lazy"></div><div class="body"><strong>Head of Engineering</strong><span>Platforms &amp; Integrations</span></div></div>
+          <div class="team-card glare reveal"><div class="t-avatar"><img src="assets/img/p4.jpg" alt="Team member" loading="lazy"></div><div class="body"><strong>Head of Design</strong><span>Product UX</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Culture -->
+    <section class="sec culture" style="padding-top:0" data-hue="cyan" data-scene="edgeL" aria-label="Culture">
+      <div class="container split">
+        <div class="culture-media reveal">
+          <div class="split-media blob-mask" data-parallax>
+            <img src="assets/img/dashboard.jpg" alt="Analytics dashboard" loading="lazy">
+          </div>
+          <span class="sticker s1" aria-hidden="true"><b>8+</b> yrs</span>
+          <span class="sticker s2" aria-hidden="true"><b>4h</b> overlap</span>
+          <span class="sticker s3" aria-hidden="true"><b>3–6</b> per pod</span>
+        </div>
+        <div>
+          <span class="kicker reveal">Culture</span>
+          <h2 data-split style="margin:1.2rem 0 1rem">Small teams, senior people, <em class="serif-it accent">serious accountability.</em></h2>
+          <p class="reveal" style="color:var(--muted)">Each project is run by a pod of three to six specialists with a single accountable lead. That keeps decisions fast and quality high.</p>
+          <ul class="checklist reveal">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Average engineer experience: 8+ years</strong><span>Includes former staff from leading tech companies and research labs.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Remote-first, overlap guaranteed</strong><span>At least four hours of working-time overlap with your team, every day.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Documentation as a deliverable</strong><span>Architecture notes, runbooks, and hand-over sessions are part of every project.</span></div></li>
+          </ul>
+          <a href="contact.html" class="btn btn--primary magnetic reveal" style="margin-top:1.6rem">Work with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="sec cta-sec" data-hue="rose" data-scene="cta" style="padding-top:0">
+      <div class="container">
+        <div class="has-bg cta-band glare reveal">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/team-meeting.jpg" alt="" loading="lazy"></div>
+          <span class="kicker">Join us</span>
+          <h2 data-split>We're always looking for <em class="serif-it">exceptional people.</em></h2>
+          <p>If you care about shipping real IT and AI products with a team that values craft and honesty, we'd love to hear from you.</p>
+          <div class="row-cta"><a href="contact.html" class="btn btn--white btn--lg magnetic">Say hello <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand brand--footer" aria-label="MachXel Technologies home">
+            <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56">
+            <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56">
+          </a>
+          <p>An IT &amp; AI software company building enterprise systems, agentic AI, and modern products for ambitious businesses worldwide.</p>
+          <ul class="tag-line" aria-label="Technologies">
+            <li>SAP</li><li>Oracle</li><li>Agentic AI</li><li>LLM / RAG</li><li>K8s</li><li>React</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="work.html">Case studies</a></li>
+            <li><a href="index.html#process">Our process</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html#erp">ERP Integration</a></li>
+            <li><a href="services.html#agentic">Agentic AI</a></li>
+            <li><a href="services.html#genai">LLM &amp; GenAI</a></li>
+            <li><a href="services.html#web">Web &amp; SaaS</a></li>
+            <li><a href="services.html#mobile">Mobile Apps</a></li>
+            <li><a href="services.html#cloud">Cloud &amp; Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:info@machxel.com">info@machxel.com</a></li>
+            <li><a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer" aria-label="MachXel Technologies on LinkedIn (opens in a new tab)">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">MachXel</div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> MachXel Technologies. All rights reserved.</span>
+        <span class="time" id="footerClock" aria-label="Local time">--:-- PKT</span>
+        <button class="to-top magnetic" id="toTop">Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+  </div><!-- /.page -->
+
+  <!-- Libraries (order matters: GSAP → ScrollTrigger → Lenis → site scripts) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/mx-ui.js"></script>
+  <script type="module" src="js/mx-scene.js"></script>
+</body>
+</html>

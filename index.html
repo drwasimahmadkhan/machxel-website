@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vj7oIMwzK8+Lj7eGcQR2GduOlUbmrO+Jhto9QcPW1y4=' 'sha256-araGxE7guO/fLcCT2YoRsNTmVdq9FiDSdLXDO6d/Sww='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>MachXel Technologies | IT &amp; AI Software Development</title>
+  <meta name="description" content="MachXel Technologies engineers enterprise software: heavyweight ERP integration, agentic AI, custom platforms, mobile apps, and intelligent automation.">
+  <meta property="og:title" content="MachXel Technologies | IT &amp; AI Software Development">
+  <meta property="og:description" content="ERP integration, agentic AI, and custom software, all built end to end.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/dashboard.jpg">
+  <meta name="theme-color" content="#08080A">
+  <script>
+    /* apply the saved / system theme before first paint (no flash) */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('mx-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#F4F2EE' : '#08080A');
+    })();
+  </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+  <!-- Three.js import map (ES modules from jsDelivr) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+    },
+    "integrity": {
+      "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/mx.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Fixed WebGL stage -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="MachXel Technologies home">
+        <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56">
+        <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56">
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" class="is-active" aria-current="page">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        </button>
+        <a href="contact.html" class="btn btn--primary btn--sm magnetic">Start a project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="index.html">Home <small>01</small></a>
+    <a href="services.html">Services <small>02</small></a>
+    <a href="work.html">Work <small>03</small></a>
+    <a href="about.html">About <small>04</small></a>
+    <a href="contact.html">Contact <small>05</small></a>
+  </nav>
+
+  <div class="page">
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" data-scene="hero" data-hue="rose" aria-label="Introduction">
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-grid-lines"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-topbar">
+          <div class="hero-nav">
+            <span class="hero-count" aria-hidden="true"><b id="heroNow">01</b> / 04</span>
+            <span class="hero-auto" id="heroAuto"><i></i>auto</span>
+            <div class="hero-dots" role="tablist" aria-label="Slide navigation">
+              <button class="hero-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+              <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+              <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+              <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 4"></button>
+            </div>
+          </div>
+          <div class="hero-arrows">
+            <button class="hero-arrow magnetic" id="heroPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="hero-arrow magnetic" id="heroNext" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+
+        <div class="hero-slides" id="heroSlides">
+
+          <!-- Slide 0 : the platform -->
+          <div data-hue="rose" class="hero-slide is-active">
+            <span class="hero-pill"><span class="pulse"></span> Now onboarding new projects for 2026</span>
+            <h1 class="hero-title">
+              <span class="line"><span>Software that</span></span>
+              <span class="line"><span>actually <em class="grad serif-it">works</em>,</span></span>
+              <span class="line"><span>and scales.</span></span>
+            </h1>
+            <p class="hero-sub">
+              <strong>MachXel</strong> builds the systems your business runs on. From <span class="hl">heavyweight ERP integrations</span> and <span class="hl">agentic AI</span> to custom platforms that ship, scale, and stay up.
+            </p>
+            <div class="hero-cta-row">
+              <a href="contact.html" class="btn btn--primary btn--lg magnetic">Start a project
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="#work" class="btn btn--ghost btn--lg">See the work</a>
+            </div>
+            <div class="hero-trust">
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><div><strong>120+ projects</strong><small>shipped since 2019</small></div></div>
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 6 3.5 8.5S14.5 17.9 12 20.5C9.5 17.9 8.5 14.5 8.5 12S9.5 6.1 12 3.5z"/></svg></span><div><strong>14 countries</strong><small>time overlap guaranteed</small></div></div>
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z"/></svg></span><div><strong>98% retention</strong><small>clients keep coming back</small></div></div>
+            </div>
+          </div>
+
+          <!-- Slide 1 : ERP -->
+          <div data-hue="cyan" class="hero-slide">
+            <span class="hero-pill"><span class="pulse"></span> SAP · Oracle · Dynamics 365 · Odoo</span>
+            <h1 class="hero-title">
+              <span class="line"><span>Your ERP,</span></span>
+              <span class="line"><span>finally <em class="grad serif-it">in sync</em>.</span></span>
+              <span class="line"><span>Not on export day.</span></span>
+            </h1>
+            <p class="hero-sub">
+              We connect <span class="hl">SAP S/4HANA, Oracle, Dynamics 365, and Odoo</span> to your CRM, storefronts, and banking in real time. No more data stuck in spreadsheets and overnight exports.
+            </p>
+            <div class="hero-cta-row">
+              <a href="services.html#erp" class="btn btn--primary btn--lg magnetic">Explore ERP integration
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="hero-trust">
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5"/><path d="M18 4v3h-3M6 20v-3h3"/></svg></span><div><strong>Real-time sync</strong><small>orders, stock, invoices</small></div></div>
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Zero manual exports</strong><small>dashboards that tell the truth</small></div></div>
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div><strong>4 platforms</strong><small>and legacy systems included</small></div></div>
+            </div>
+          </div>
+
+          <!-- Slide 2 : agentic AI -->
+          <div data-hue="violet" class="hero-slide">
+            <span class="hero-pill"><span class="pulse"></span> Agentic AI</span>
+            <h1 class="hero-title">
+              <span class="line"><span>AI agents that</span></span>
+              <span class="line"><span><em class="grad serif-it">do the work</em>,</span></span>
+              <span class="line"><span>not just chat.</span></span>
+            </h1>
+            <p class="hero-sub">
+              Autonomous agents that plan, act, and finish multi-step jobs across your systems. <span class="hl">Guardrailed, logged,</span> and with human approval exactly where judgement matters.
+            </p>
+            <div class="hero-cta-row">
+              <a href="services.html#agentic" class="btn btn--primary btn--lg magnetic">Design an agent system
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="hero-trust">
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8"/></svg></span><div><strong>Multi-agent</strong><small>planning and tool use</small></div></div>
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z"/></svg></span><div><strong>Guardrailed</strong><small>approval where it counts</small></div></div>
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><div><strong>Full audit trail</strong><small>every action logged</small></div></div>
+            </div>
+          </div>
+
+          <!-- Slide 3 : cloud & security -->
+          <div data-hue="amber" class="hero-slide">
+            <span class="hero-pill"><span class="pulse"></span> Cloud &amp; security</span>
+            <h1 class="hero-title">
+              <span class="line"><span>Built to</span></span>
+              <span class="line"><span>stay <em class="grad serif-it">up</em>,</span></span>
+              <span class="line"><span>and stay fast.</span></span>
+            </h1>
+            <p class="hero-sub">
+              Cloud-native architecture, CI/CD, and security hardening across <span class="hl">AWS, Azure, and GCP</span>. Fast, observable, and compliant, so the things you rely on keep running.
+            </p>
+            <div class="hero-cta-row">
+              <a href="services.html#cloud" class="btn btn--primary btn--lg magnetic">Review your architecture
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="hero-trust">
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 4 3 5-7"/></svg></span><div><strong>99.9% uptime</strong><small>platforms we operate</small></div></div>
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8M12 15h8M12 11h8"/></svg></span><div><strong>CI/CD</strong><small>ship with confidence</small></div></div>
+              <div class="t-item"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>Hardened</strong><small>compliant by default</small></div></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: per-slide photo collage + glass "live system" panel -->
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-photos">
+            <figure class="hero-photo is-on" data-hue="rose"><img src="assets/img/workspace.jpg" alt=""></figure>
+            <figure class="hero-photo" data-hue="cyan"><img src="assets/img/dashboard.jpg" alt=""></figure>
+            <figure class="hero-photo" data-hue="violet"><img src="assets/img/robot.jpg" alt=""></figure>
+            <figure class="hero-photo" data-hue="amber"><img src="assets/img/circuit.jpg" alt=""></figure>
+          </div>
+          <div class="hero-thumbs">
+            <figure class="hero-thumb is-on"><img src="assets/img/team-collab.jpg" alt=""></figure>
+            <figure class="hero-thumb"><img src="assets/img/analytics.jpg" alt=""></figure>
+            <figure class="hero-thumb"><img src="assets/img/code.jpg" alt=""></figure>
+            <figure class="hero-thumb"><img src="assets/img/office.jpg" alt=""></figure>
+          </div>
+        <div class="hero-visual glare" id="heroVisual" aria-hidden="true">
+          <!-- v0 : platform -->
+          <div class="hero-vpanel v0 is-on">
+            <div class="vc-card">
+              <div class="vc-head"><span class="vc-pulse"></span> All systems operational</div>
+              <svg class="vc-chart" viewBox="0 0 320 140" fill="none">
+                <defs>
+                  <linearGradient id="vg0" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#E2D1C3" stop-opacity=".22"/>
+                    <stop offset="100%" stop-color="#E2D1C3" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="vl0" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#E2D1C3"/>
+                    <stop offset="100%" stop-color="#E8457E"/>
+                  </linearGradient>
+                </defs>
+                <path class="vc-area" d="M0 110 L40 96 L80 104 L120 74 L160 84 L200 52 L240 60 L280 30 L320 38 L320 140 L0 140 Z" fill="url(#vg0)"/>
+                <path class="vc-line" d="M0 110 L40 96 L80 104 L120 74 L160 84 L200 52 L240 60 L280 30 L320 38" stroke="url(#vl0)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div class="vc-stats">
+                <div><strong>99.9%</strong><span>uptime</span></div>
+                <div><strong>120+</strong><span>projects</span></div>
+                <div><strong>98%</strong><span>retention</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- v1 : ERP sync -->
+          <div class="hero-vpanel v1">
+            <div class="vc-card">
+              <div class="vc-head"><span class="vc-pulse"></span> Real-time sync</div>
+              <div class="vc-sync">
+                <span class="vc-node">SAP</span>
+                <span class="vc-node">Oracle</span>
+                <div class="vc-hub"><span></span></div>
+                <span class="vc-node">D365</span>
+                <span class="vc-node">Odoo</span>
+              </div>
+              <div class="vc-sync-note">Orders, stock &amp; invoices in one stream. No export day.</div>
+            </div>
+          </div>
+          <!-- v2 : agentic AI -->
+          <div class="hero-vpanel v2">
+            <div class="vc-card">
+              <div class="vc-head"><span class="vc-pulse"></span> Agent run loop</div>
+              <div class="vc-agents">
+                <div class="vc-step is-on"><b>01</b><span>Plan</span></div>
+                <div class="vc-step"><b>02</b><span>Act</span></div>
+                <div class="vc-step"><b>03</b><span>Verify</span></div>
+              </div>
+              <div class="vc-audit">Every action logged. Approval where it counts.</div>
+            </div>
+          </div>
+          <!-- v3 : cloud -->
+          <div class="hero-vpanel v3">
+            <div class="vc-card">
+              <div class="vc-head"><span class="vc-pulse"></span> Ship with confidence</div>
+              <div class="vc-pipe">
+                <span class="vc-stage">Build</span><i></i>
+                <span class="vc-stage">Test</span><i></i>
+                <span class="vc-stage is-live">Deploy</span>
+              </div>
+              <div class="vc-shield">Hardened &amp; compliant across AWS · Azure · GCP</div>
+            </div>
+          </div>
+        </div>
+        </div><!-- /.hero-art -->
+      </div>
+
+      <div class="hero-progress" aria-hidden="true"><i id="heroProgress"></i></div>
+
+      <div class="container">
+        <div class="hero-meta">
+          <span class="strip-label">Trusted across industries</span>
+          <div class="clients">
+            <span>Banking</span><span>Logistics</span><span>Healthcare</span><span>Retail</span><span>Fintech</span><span>Legal</span>
+          </div>
+          <span class="hero-scroll"><span class="mouse" aria-hidden="true"></span> Scroll to explore</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee-band" aria-label="What we work with">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>SAP S/4HANA<span class="d"></span>Oracle<span class="d"></span>Dynamics 365<span class="d"></span>Odoo<span class="d"></span>Agentic AI<span class="d"></span>GPT · Claude · Gemini<span class="d"></span>Kubernetes<span class="d"></span>React<span class="d"></span>PostgreSQL<span class="d"></span></span>
+        <span aria-hidden="true">SAP S/4HANA<span class="d"></span>Oracle<span class="d"></span>Dynamics 365<span class="d"></span>Odoo<span class="d"></span>Agentic AI<span class="d"></span>GPT · Claude · Gemini<span class="d"></span>Kubernetes<span class="d"></span>React<span class="d"></span>PostgreSQL<span class="d"></span></span>
+      </div>
+    </div>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="services" id="services" data-hue="cyan" data-scene="cards" aria-label="Services">
+      <div class="container svc-layout">
+        <div class="svc-sticky">
+          <span class="kicker reveal">Capabilities</span>
+          <h2 data-split style="margin-top:1.4rem">Eight disciplines, one standard.</h2>
+          <p class="svc-note reveal">From the ERP backbone to the AI agents working on top of it, we cover the full spectrum of modern software and tie it all together so it behaves like one system.</p>
+          <ul class="svc-index reveal" id="svcIndex">
+            <li class="on"><span class="n">01</span><span>ERP Integration</span></li>
+            <li><span class="n">02</span><span>Agentic AI</span></li>
+            <li><span class="n">03</span><span>LLM &amp; GenAI</span></li>
+            <li><span class="n">04</span><span>ML &amp; Data</span></li>
+            <li><span class="n">05</span><span>Web &amp; SaaS</span></li>
+            <li><span class="n">06</span><span>Mobile</span></li>
+            <li><span class="n">07</span><span>Automation</span></li>
+            <li><span class="n">08</span><span>Cloud &amp; Security</span></li>
+          </ul>
+        </div>
+
+        <div class="svc-stack" id="svcStack">
+          <div class="has-bg svc-row" data-i="0">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/dashboard.jpg" alt="" loading="lazy"></div>
+            <span class="num">01</span>
+            <div>
+              <h3>ERP Integration</h3>
+              <p>SAP S/4HANA, Oracle, Dynamics 365, and Odoo connected to your CRM, e-commerce, and banking in real time, with custom modules, clean dashboards, and zero manual exports.</p>
+              <ul class="tags"><li>SAP S/4HANA</li><li>Oracle</li><li>Dynamics 365</li><li>Odoo</li></ul>
+            </div>
+            <a class="go" href="services.html#erp" aria-label="Explore ERP integration"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+
+          <div class="has-bg svc-row" data-i="1">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/robot.jpg" alt="" loading="lazy"></div>
+            <span class="num">02</span>
+            <div>
+              <h3>Agentic AI</h3>
+              <p>Autonomous agents that plan, call your systems, and complete multi-step work. Every action is logged and guardrailed, with human approval wherever judgement matters.</p>
+              <ul class="tags"><li>Multi-agent</li><li>Tool orchestration</li><li>Human-in-the-loop</li></ul>
+            </div>
+            <a class="go" href="services.html#agentic" aria-label="Explore agentic AI"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+
+          <div class="has-bg svc-row" data-i="2">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/abstract.jpg" alt="" loading="lazy"></div>
+            <span class="num">03</span>
+            <div>
+              <h3>LLM &amp; GenAI Apps</h3>
+              <p>Copilots, RAG knowledge assistants, and content engines grounded in your data, fine-tuned and evaluated so they hold up in production.</p>
+              <ul class="tags"><li>GPT · Claude · Gemini</li><li>RAG</li><li>Vector databases</li></ul>
+            </div>
+            <a class="go" href="services.html#genai" aria-label="Explore LLM and GenAI"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+
+          <div class="has-bg svc-row" data-i="3">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/analytics.jpg" alt="" loading="lazy"></div>
+            <span class="num">04</span>
+            <div>
+              <h3>Machine Learning</h3>
+              <p>Forecasting, anomaly detection, computer vision, and recommendation engines, backed by full MLOps so accuracy holds long after launch.</p>
+              <ul class="tags"><li>Forecasting</li><li>Vision</li><li>Fraud detection</li><li>MLOps</li></ul>
+            </div>
+            <a class="go" href="services.html#ml" aria-label="Explore machine learning"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+
+          <div class="has-bg svc-row" data-i="4">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/code.jpg" alt="" loading="lazy"></div>
+            <span class="num">05</span>
+            <div>
+              <h3>Web &amp; SaaS Platforms</h3>
+              <p>Multi-tenant SaaS, portals, and high-traffic products on cloud-native architecture, with AI designed in from day one.</p>
+              <ul class="tags"><li>React / Next.js</li><li>Node · Python</li><li>Payments</li></ul>
+            </div>
+            <a class="go" href="services.html#web" aria-label="Explore web and SaaS"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+
+          <div class="has-bg svc-row" data-i="5">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/mobile.jpg" alt="" loading="lazy"></div>
+            <span class="num">06</span>
+            <div>
+              <h3>Mobile Apps</h3>
+              <p>iOS and Android from one senior team, with on-device AI, offline-first sync, and store launches handled end to end.</p>
+              <ul class="tags"><li>Flutter</li><li>React Native</li><li>On-device ML</li></ul>
+            </div>
+            <a class="go" href="services.html#mobile" aria-label="Explore mobile apps"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+
+          <div class="has-bg svc-row" data-i="6">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/circuit.jpg" alt="" loading="lazy"></div>
+            <span class="num">07</span>
+            <div>
+              <h3>Automation &amp; RPA</h3>
+              <p>Document processing, invoice flows, ticket triage, and back-office workflows that run themselves, with human approval exactly where it counts.</p>
+              <ul class="tags"><li>OCR + LLM</li><li>Workflow design</li><li>ERP hooks</li></ul>
+            </div>
+            <a class="go" href="services.html#automation" aria-label="Explore automation and RPA"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+
+          <div class="has-bg svc-row" data-i="7">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/office.jpg" alt="" loading="lazy"></div>
+            <span class="num">08</span>
+            <div>
+              <h3>Cloud &amp; Security</h3>
+              <p>Cloud architecture, CI/CD, infrastructure-as-code, and hardening across AWS, Azure, and GCP, so everything stays fast, observable, and compliant.</p>
+              <ul class="tags"><li>AWS · Azure · GCP</li><li>Terraform</li><li>AppSec</li></ul>
+            </div>
+            <a class="go" href="services.html#cloud" aria-label="Explore cloud and security"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORK ================= -->
+    <section class="work" id="work" data-hue="violet" data-scene="top" aria-label="Selected work">
+      <div class="container">
+        <div class="work-head">
+          <div>
+            <span class="kicker reveal">Selected work</span>
+            <h2 data-split style="margin-top:1.2rem">Portfolio of shipped <em class="serif-it accent">outcomes.</em></h2>
+          </div>
+          <p class="hint reveal" aria-hidden="true">Drag to explore <span class="line-anim"></span></p>
+        </div>
+      </div>
+
+      <div class="ring-stage" id="ring" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Case studies. Drag, swipe or use the arrow keys to spin.">
+        <div class="ring-floor" aria-hidden="true"></div>
+        <div class="ring">
+        <article class="case glare" data-cat="erp">
+          <div class="case-media">
+            <img src="assets/img/dashboard.jpg" alt="ERP analytics dashboard" loading="lazy">
+            <span class="case-cat">ERP</span>
+            <span class="case-yr">2026</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Halcyon Logistics</span>
+            <h3>SAP → e-commerce unification</h3>
+            <p>Real-time inventory and order sync between SAP S/4HANA and three storefronts, replacing twenty hours of manual exports a week.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="ai">
+          <div class="case-media">
+            <img src="assets/img/robot.jpg" alt="Agentic AI support agents" loading="lazy">
+            <span class="case-cat">Agentic AI</span>
+            <span class="case-yr">2026</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Northgate Fintech</span>
+            <h3>Autonomous support agents</h3>
+            <p>A multi-agent system that triages, resolves, and escalates tickets, with refunds and exceptions routed to human review.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="ml">
+          <div class="case-media">
+            <img src="assets/img/analytics.jpg" alt="Demand forecasting visualisation" loading="lazy">
+            <span class="case-cat">ML &amp; Data</span>
+            <span class="case-yr">2025</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Orbit Retail</span>
+            <h3>Demand-forecasting engine</h3>
+            <p>Machine learning pipeline forecasting demand across 400 stores, retrained weekly with full MLOps monitoring.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="mobile">
+          <div class="case-media">
+            <img src="assets/img/mobile.jpg" alt="Field service mobile app" loading="lazy">
+            <span class="case-cat">Mobile + AI</span>
+            <span class="case-yr">2025</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Brightline Health</span>
+            <h3>Field-service app, on-device vision</h3>
+            <p>Technicians photograph equipment on site. On-device ML classifies faults and pre-fills work orders, and everything works fully offline.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="web">
+          <div class="case-media">
+            <img src="assets/img/code.jpg" alt="Multi-tenant SaaS platform code" loading="lazy">
+            <span class="case-cat">SaaS</span>
+            <span class="case-yr">2024</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Meridian Bank</span>
+            <h3>Multi-tenant analytics SaaS</h3>
+            <p>Custom platform with row-level tenant isolation, real-time streaming, and self-serve billing on hardened infrastructure.</p>
+          </div>
+        </article>
+
+        <article class="case glare" data-cat="automation">
+          <div class="case-media">
+            <img src="assets/img/circuit.jpg" alt="Logistics document automation" loading="lazy">
+            <span class="case-cat">Automation</span>
+            <span class="case-yr">2025</span>
+          </div>
+          <div class="case-body">
+            <span class="co">Northwind Freight</span>
+            <h3>Logistics document automation</h3>
+            <p>OCR + LLM pipeline that extracts, validates, and posts shipping documents straight into the ERP.</p>
+          </div>
+        </article>
+      </div>
+      </div>
+
+      <div class="container">
+        <div class="rail-foot">
+          <div class="ring-counter" aria-live="polite"><b id="ringNow">01</b> / <span id="ringTotal">06</span></div>
+          <div class="rail-progress" aria-hidden="true"><i id="railBar"></i></div>
+          <div class="rail-nav">
+            <button type="button" class="rail-btn" data-dir="-1" aria-label="Previous case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" class="rail-btn" data-dir="1" aria-label="Next case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="process" id="process" data-hue="amber" data-scene="right" aria-label="Our process">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">How we work</span>
+          <h2 data-split>From first call to <em class="serif-it accent">production.</em></h2>
+        </div>
+
+        <div class="steps">
+          <div class="step-row reveal">
+            <span class="n">01</span>
+            <div><div class="when">Weeks 1–2</div><h3>Discover</h3></div>
+            <p>A working session, not a sales pitch. We map your systems, data, and goals, then find where automation and AI create the most value.</p>
+            <span class="dur">~2 weeks</span>
+          </div>
+          <div class="step-row reveal">
+            <span class="n">02</span>
+            <div><div class="when">Weeks 3–4</div><h3>Define</h3></div>
+            <p>The architecture, integration plan, and UX get reviewed with you before a single line of code is written. You sign off on a plan, not a promise.</p>
+            <span class="dur">~2 weeks</span>
+          </div>
+          <div class="step-row reveal">
+            <span class="n">03</span>
+            <div><div class="when">Weeks 5–16</div><h3>Build</h3></div>
+            <p>Shippable code on day one, a working feature every one to two weeks, and a demo in your inbox every Friday.</p>
+            <span class="dur">6–12 wks</span>
+          </div>
+          <div class="step-row reveal">
+            <span class="n">04</span>
+            <div><div class="when">Launch &amp; beyond</div><h3>Run &amp; evolve</h3></div>
+            <p>Monitoring, on-call, and a 30-day warranty. Then a quarterly roadmap that keeps improving the system after launch.</p>
+            <span class="dur">ongoing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VOICES ================= -->
+    <section class="voices" id="testimonials" data-hue="teal" data-scene="left" aria-label="Client voices">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">Client voices</span>
+          <h2 data-split>What partners <em class="serif-it accent">say after launch.</em></h2>
+        </div>
+        <div class="testi-grid">
+          <figure class="has-bg t-card glare reveal">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/team-meeting.jpg" alt="" loading="lazy"></div>
+            <div class="t-rate" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+            </div>
+            <blockquote class="t-quote">MachXel took our dispatch planning from a spreadsheet ritual to a tool the team actually likes using. The Friday demos meant zero surprises.</blockquote>
+            <div class="t-author">
+              <div class="t-avatar" aria-hidden="true">DW</div>
+              <div><strong>Dana Whitfield</strong><span>VP Operations, Halcyon Logistics</span></div>
+            </div>
+          </figure>
+
+          <figure class="has-bg t-card glare reveal">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/workspace.jpg" alt="" loading="lazy"></div>
+            <div class="t-rate" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+            </div>
+            <blockquote class="t-quote">They're the rare studio that argues with you when it matters and knows when to let a problem go. The agents they shipped still beat our previous vendor's pitch.</blockquote>
+            <div class="t-author">
+              <div class="t-avatar" aria-hidden="true">PR</div>
+              <div><strong>Priya Raman</strong><span>CTO, Northgate Fintech</span></div>
+            </div>
+          </figure>
+
+          <figure class="has-bg t-card glare reveal">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/team-collab.jpg" alt="" loading="lazy"></div>
+            <div class="t-rate" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2L22 9.3l-5 4.6 1.4 6.6L12 17.3l-6.4 3.2L7 13.9 2 9.3l7.1-1.1z"/></svg>
+            </div>
+            <blockquote class="t-quote">Our app went from "another internal tool" to the thing our customers ask about on onboarding calls. The team still answers when it counts.</blockquote>
+            <div class="t-author">
+              <div class="t-avatar" aria-hidden="true">JK</div>
+              <div><strong>Jonas Keller</strong><span>Founder &amp; CEO, Brightline Health</span></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="sec cta-sec" data-hue="rose" data-scene="cta" aria-label="Start a project">
+      <div class="container">
+        <div class="has-bg cta-band glare reveal" id="ctaBand">
+            <div class="card-bg" aria-hidden="true"><img src="assets/img/office.jpg" alt="" loading="lazy"></div>
+          <span class="kicker">Ready to start?</span>
+          <h2 data-split>Tell us the problem. <em class="serif-it">We'll suggest the simplest fix.</em></h2>
+          <p>Sometimes the answer is a small automation. Sometimes it's a full platform. Either way, the first conversation is free.</p>
+          <div class="row-cta">
+            <a href="contact.html" class="btn btn--white btn--lg magnetic">Start a project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="services.html" class="btn btn--dark btn--lg">Browse services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand brand--footer" aria-label="MachXel Technologies home">
+            <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56">
+            <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56">
+          </a>
+          <p>An IT &amp; AI software company building enterprise systems, agentic AI, and modern products for ambitious businesses worldwide.</p>
+          <ul class="tag-line" aria-label="Technologies">
+            <li>SAP</li><li>Oracle</li><li>Agentic AI</li><li>LLM / RAG</li><li>K8s</li><li>React</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="work.html">Case studies</a></li>
+            <li><a href="index.html#process">Our process</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html#erp">ERP Integration</a></li>
+            <li><a href="services.html#agentic">Agentic AI</a></li>
+            <li><a href="services.html#genai">LLM &amp; GenAI</a></li>
+            <li><a href="services.html#web">Web &amp; SaaS</a></li>
+            <li><a href="services.html#mobile">Mobile Apps</a></li>
+            <li><a href="services.html#cloud">Cloud &amp; Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:info@machxel.com">info@machxel.com</a></li>
+            <li><a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer" aria-label="MachXel Technologies on LinkedIn (opens in a new tab)">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">MachXel</div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> MachXel Technologies. All rights reserved.</span>
+        <span class="time" id="footerClock" aria-label="Local time">--:-- PKT</span>
+        <button class="to-top magnetic" id="toTop">Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+  </div><!-- /.page -->
+
+  <!-- Libraries (order matters: GSAP → ScrollTrigger → Lenis → site scripts) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/mx-ui.js"></script>
+  <script type="module" src="js/mx-scene.js"></script>
+</body>
+</html>
