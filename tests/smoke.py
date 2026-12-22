@@ -93,11 +93,13 @@ async def main():
         await page.route('**/*', route)
 
         # every service page and industry anchor linked from the site exists
-        await page.goto(BASE + '/industries')
+        await page.goto(BASE + '/industries', wait_until='networkidle')
+        await page.evaluate('document.fonts.ready')  # web fonts change line breaks, so wait like a visitor would
+        await page.wait_for_timeout(800)
         ids = await page.eval_on_selector_all('.industry', 'e => e.map(x => x.id)')
         check(len(ids) == 20, f'industries page has 20 sectors ({len(ids)})')
         await page.click('.chips a[href="#construction"]')
-        await page.wait_for_timeout(1500)
+        await page.wait_for_timeout(2500)
         top = await page.evaluate("document.getElementById('construction').getBoundingClientRect().top")
         check(0 <= top < 300, f'jump menu scrolls to the sector ({int(top)}px from top)')
 
