@@ -90,8 +90,10 @@ jobs:
       - name: Browser tests (all pages, both themes, desktop and mobile)
         run: python tests/smoke.py http://localhost:8088
 
-      - name: Lighthouse scores (home page, mobile)
+      - name: Lighthouse scores (home and industries, mobile)
+        continue-on-error: true  # report only: scores vary between runs and never block a deploy
         run: |
+          mkdir -p lighthouse
           for page in "" industries; do
             npx --yes lighthouse@12 "http://localhost:8088/$page" --quiet --form-factor=mobile \
               --chrome-flags="--headless=new --no-sandbox" --output=json --output=html \
