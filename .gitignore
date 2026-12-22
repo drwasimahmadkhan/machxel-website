@@ -8,3 +8,7 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# CI tooling installs
+tests/node_modules/
+__pycache__/

@@ -1,0 +1,15 @@
+# Keeps the pipeline's actions and test tools up to date (opens a pull request monthly).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /tests
+    schedule:
+      interval: monthly
+  - package-ecosystem: pip
+    directory: /tests
+    schedule:
+      interval: monthly

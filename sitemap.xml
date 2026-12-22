@@ -7,31 +7,31 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://machxel.com/services.html</loc>
+    <loc>https://machxel.com/services</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://machxel.com/work.html</loc>
+    <loc>https://machxel.com/work</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://machxel.com/about.html</loc>
+    <loc>https://machxel.com/about</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://machxel.com/careers.html</loc>
+    <loc>https://machxel.com/careers</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://machxel.com/contact.html</loc>
+    <loc>https://machxel.com/contact</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>

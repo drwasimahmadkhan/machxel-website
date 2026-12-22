@@ -2,7 +2,7 @@
 /**
  * MachXel Technologies: contact form handler
  * ------------------------------------------------------------------
- * Receives the form on contact.html, validates it and emails it to the
+ * Receives the form on the contact page, validates it and emails it to the
  * recipients below, then sends the visitor a short confirmation.
  * Visitors only ever see 'public_email'; the inbox address stays private.
  *
@@ -93,13 +93,13 @@ function wants_json(): bool
 
 /**
  * Ends the request. JavaScript submissions get JSON; plain form posts are
- * redirected back to contact.html with a fixed code (never free text).
+ * redirected back to the contact page with a fixed code (never free text).
  */
 function respond(bool $success, string $message, int $status = 200, string $code = 'send', array $fields = []): void
 {
     if (!wants_json()) {
         header('Content-Type: text/html; charset=UTF-8');
-        header('Location: ../contact.html?' . ($success ? 'sent=1' : 'error=' . $code));
+        header('Location: ../contact?' . ($success ? 'sent=1' : 'error=' . $code));
         exit;
     }
     http_response_code($status);

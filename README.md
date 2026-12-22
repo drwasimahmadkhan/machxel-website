@@ -1,7 +1,7 @@
 # MachXel Technologies website
 
 Static website (HTML, CSS, JavaScript) with one PHP script for the contact form.
-No build step and no frameworks.
+No build step and no frameworks. Pages use clean URLs (`/services`, not `/services.html`).
 
 ## Files
 
@@ -11,13 +11,15 @@ index.html  services.html  work.html  about.html  careers.html  contact.html
 robots.txt           search-engine rules + sitemap location
 sitemap.xml          list of pages for search engines (update the domain if it changes)
 favicon.ico          browser tab icon (assets/favicon.svg is the source)
-.htaccess            security headers, HTTPS redirect, 404 page, blocks private files (Apache)
+.htaccess            clean URLs, HTTPS redirect, security headers, 404 page, blocks private files (Apache)
 css/mx.css           all styles, dark + light themes (colour tokens at the top)
 js/mx-ui.js          theme toggle, smooth scrolling, animations, sliders, contact form
 js/mx-scene.js       animated colour-glow background (three.js)
 php/contact.php      contact form handler (emails info@machxel.com)
 php/.htaccess        only contact.php can be reached from the web
 assets/              images, logos (light + dark theme), icons
+tests/               automated checks used by the CI/CD pipeline (never uploaded)
+.github/workflows/   the CI/CD pipeline
 ```
 
 Libraries (GSAP, ScrollTrigger, Lenis, three.js) and fonts load from CDNs, so the
@@ -26,11 +28,47 @@ and checked with integrity hashes.
 
 ## Run locally
 
+Clean URLs and the 404 page come from `.htaccess`, so run the site with Apache:
+
+- **Windows / Mac:** copy the folder into XAMPP's `htdocs` (or Laragon's `www`) and open
+  http://localhost/your-folder-name/ … for clean URLs at the root, point a virtual host at the folder.
+- **Linux:** `sudo bash tests/serve-apache.sh`, then open http://localhost:8088
+
+Opening the HTML files directly (double-click) or `php -S` will not follow the clean links.
+
+## Tests
+
 ```bash
-php -S localhost:8000
+python3 tests/check_site.py                    # links, images, CSP, SRI, sitemap
+npm ci --prefix tests && npm run lint --prefix tests   # JavaScript lint
+sudo bash tests/serve-apache.sh                # start the site on :8088
+bash tests/http_checks.sh http://localhost:8088        # redirects, 404, headers, form security
+pip install -r tests/requirements.txt && python -m playwright install chromium
+python3 tests/smoke.py http://localhost:8088   # every page, both themes, desktop + mobile
 ```
 
-Then open http://localhost:8000. XAMPP, Laragon or WAMP also work.
+## CI/CD
+
+`.github/workflows/ci-cd.yml` runs on every push and pull request:
+
+1. **Code checks:** links, images, CSP/SRI, sitemap, PHP syntax, JavaScript lint.
+2. **Server and browser tests:** Apache + PHP with the real `.htaccess`, then Playwright.
+3. **Deploy** (pushes to `main` only, after the tests pass): uploads the changed files to
+   the hosting over FTPS, then checks the live site.
+
+To switch on deployment, add these in GitHub under
+**Settings → Secrets and variables → Actions**:
+
+| Name | Type | Example |
+|---|---|---|
+| `FTP_SERVER` | secret | `ftp.machxel.com` |
+| `FTP_USERNAME` | secret | the cPanel FTP account |
+| `FTP_PASSWORD` | secret | its password |
+| `FTP_SERVER_DIR` | variable (optional) | `public_html/` (default) |
+| `SITE_URL` | variable (optional) | `https://machxel.com`, for the after-deploy check |
+
+Until the secrets exist the deploy step is skipped and the tests still run.
+The mail password file is never uploaded or overwritten by the pipeline.
 
 ## Contact form setup
 

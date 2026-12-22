@@ -19,7 +19,7 @@
     if (!hash || hash.length < 2) return null;
     try {
       return document.getElementById(decodeURIComponent(hash.slice(1)));
-    } catch (e) {
+    } catch {
       return null;
     }
   };
@@ -55,7 +55,7 @@
     if (persist) {
       try {
         localStorage.setItem('mx-theme', t);
-      } catch (e) {
+      } catch {
         /* storage blocked: theme still applies for this visit */
       }
     }
@@ -73,7 +73,7 @@
     let saved = null;
     try {
       saved = localStorage.getItem('mx-theme');
-    } catch (err) {
+    } catch {
       /* storage blocked */
     }
     if (!saved) setTheme(e.matches ? 'light' : 'dark', false);
@@ -154,7 +154,8 @@
   });
 
   /* ---------- In-page anchors via Lenis ---------- */
-  const norm = (p) => p.replace(/index\.html$/, '');
+  // '/services', '/services.html' and '/services/' are the same page; '/', '/index' and '/index.html' are home
+  const norm = (p) => p.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/\/$/, '');
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a) return;
@@ -174,7 +175,7 @@
     history.pushState(null, '', url.hash);
   });
   on($('#toTop'), 'click', () => smoothTo(0, { duration: 1.8 }));
-  // arriving from another page with a hash (e.g. services.html#cloud): land under the header
+  // arriving from another page with a hash (e.g. services#cloud): land under the header
   if (byHash(location.hash)) {
     addEventListener('load', () =>
       setTimeout(() => {
@@ -582,7 +583,7 @@
         ringStage.classList.add('dragging');
         try {
           ringStage.setPointerCapture(pid);
-        } catch (err) {
+        } catch {
           /* pointer already released */
         }
       }
