@@ -1,7 +1,7 @@
 # MachXel website: CI/CD
 #
 #   every push and pull request  ->  1. Code checks   2. Server + browser tests
-#   push to main (tests passed)  ->  3. Deploy to hosting over FTPS, then check the live site
+#   push to main, or "Run workflow" on main (tests passed)  ->  3. Deploy to hosting over FTPS, then check the live site
 #
 # Deploy setup (one time): Settings -> Secrets and variables -> Actions
 #   secrets:   FTP_SERVER      e.g. ftp.machxel.com
@@ -92,7 +92,7 @@ jobs:
   deploy:
     name: Deploy to hosting
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
