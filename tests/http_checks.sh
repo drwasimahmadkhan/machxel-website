@@ -17,7 +17,7 @@ header() { curl -s -o /dev/null -D - "$BASE/" | tr -d '\r' | grep -i "^$1:" | he
 J=(-H 'Accept: application/json')
 
 # ---- clean URLs, redirects, 404 ----
-for p in / /services /work /about /careers /contact; do expect "page $p" 200 "$(code "$BASE$p")"; done
+for p in / /services /industries /faq /erp-integration /white-label-ai /work /about /careers /contact; do expect "page $p" 200 "$(code "$BASE$p")"; done
 expect "/services.html -> /services"   "301 $BASE/services"         "$(redirect "$BASE/services.html")"
 expect "/index.html -> /"              "301 $BASE/"                 "$(redirect "$BASE/index.html")"
 expect "/services/ -> /services"       "301 $BASE/services"         "$(redirect "$BASE/services/")"
@@ -30,7 +30,7 @@ curl -s "$BASE/no/such/page" | grep -q 'Error 404' && echo "PASS  404 page conte
 for p in /robots.txt /sitemap.xml /favicon.ico /assets/apple-touch-icon.png; do expect "file $p" 200 "$(code "$BASE$p")"; done
 
 # ---- private files stay private ----
-for p in /README.md /.htaccess /.gitignore /php/.htaccess /php/mail-config.php /tests/check_site.py; do
+for p in /README.md /.htaccess /.gitignore /php/.htaccess /php/mail-config.php /tests/check_site.py /src/pages/index.html /tools/site.json; do
   c="$(code "$BASE$p")"; [[ "$c" == 403 || "$c" == 404 ]] && echo "PASS  blocked $p ($c)" || { echo "FAIL  $p is reachable ($c)"; fails=$((fails + 1)); }
 done
 

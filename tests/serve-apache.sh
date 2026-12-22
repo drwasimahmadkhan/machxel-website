@@ -11,7 +11,7 @@ PORT=8088
 # Copy only what is deployed (same file list as the deploy job: no tests, CI or git files)
 rm -rf "$DOCROOT" && mkdir -p "$DOCROOT"
 (cd "$ROOT" && git ls-files -co --exclude-standard \
-  | grep -Ev '^(\.github/|tests/|\.gitignore$)' \
+  | grep -Ev '^(\.github/|tests/|src/|tools/|\.gitignore$)' \
   | tar -cf - -T - | tar -xf - -C "$DOCROOT")
 
 cat > /etc/apache2/sites-available/mx.conf <<EOF
@@ -24,7 +24,7 @@ Listen $PORT
   </Directory>
 </VirtualHost>
 EOF
-a2enmod -q rewrite headers expires >/dev/null
+a2enmod -q rewrite headers expires deflate >/dev/null
 a2ensite -q mx >/dev/null
 apache2ctl configtest
 apache2ctl -k restart 2>/dev/null || apache2ctl start

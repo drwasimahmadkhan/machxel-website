@@ -17,7 +17,9 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8088').rstrip('/')
-PAGES = ['/', '/services', '/work', '/about', '/careers', '/contact']
+PAGES = ['/', '/services', '/industries', '/faq', '/erp-integration', '/ai-cctv-site-monitoring', '/cv-screening',
+         '/white-label-ai', '/work', '/about', '/careers', '/contact']
+PHONE_WIDTHS = [360, 414]  # extra widths from the change pack: only checked for sideways scrolling
 LOCAL_CDN = os.environ.get('MX_LOCAL_CDN')
 failures = []
 
@@ -74,9 +76,43 @@ async def main():
                     check(not errs, f'{tag} no JavaScript errors {errs[:2] if errs else ""}')
                 await ctx.close()
 
+        # narrow phones: no page may scroll sideways
+        for width in PHONE_WIDTHS:
+            ctx = await browser.new_context(viewport={'width': width, 'height': 780}, is_mobile=True, has_touch=True)
+            page = await ctx.new_page()
+            await page.route('**/*', route)
+            for path in PAGES:
+                await page.goto(BASE + path, wait_until='load')
+                await page.wait_for_timeout(600)
+                over = await page.evaluate('document.documentElement.scrollWidth - innerWidth')
+                check(over <= 1, f'{width}px {path:9} no sideways scrolling ({over}px)')
+            await ctx.close()
+
         ctx = await browser.new_context(viewport={'width': 1440, 'height': 900})
         page = await ctx.new_page()
         await page.route('**/*', route)
+
+        # every service page and industry anchor linked from the site exists
+        await page.goto(BASE + '/industries')
+        ids = await page.eval_on_selector_all('.industry', 'e => e.map(x => x.id)')
+        check(len(ids) == 20, f'industries page has 20 sectors ({len(ids)})')
+        await page.click('.chips a[href="#construction"]')
+        await page.wait_for_timeout(1500)
+        top = await page.evaluate("document.getElementById('construction').getBoundingClientRect().top")
+        check(0 <= top < 300, f'jump menu scrolls to the sector ({int(top)}px from top)')
+
+        # FAQ opens and closes with the keyboard
+        await page.goto(BASE + '/faq')
+        await page.wait_for_timeout(800)
+        await page.focus('.faq-item summary')
+        await page.keyboard.press('Enter')
+        check(await page.evaluate("document.querySelector('.faq-item').open"), 'FAQ answer opens with the keyboard')
+        await page.keyboard.press('Enter')
+        check(not await page.evaluate("document.querySelector('.faq-item').open"), 'FAQ answer closes with the keyboard')
+
+        # footer clock shows the real Pakistan time
+        clock = await page.text_content('[data-clock]')
+        check(bool(re.match(r'^\d\d:\d\d PKT$', clock)), f'footer clock shows the time ({clock})')
 
         # clean URLs + redirects + 404
         for old, new in [('/services.html', '/services'), ('/index.html', '/'), ('/contact.html?sent=1', '/contact?sent=1')]:

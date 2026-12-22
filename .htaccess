@@ -22,9 +22,14 @@ ErrorDocument 404 /404.html
 # ---------- Clean URLs: /services instead of /services.html ----------
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # build sources and tooling are never served, even if uploaded by mistake
+  RewriteRule ^(src|tools|tests)(/|$) - [R=404,L]
   # old links keep working: /index.html -> /   and   /services.html -> /services (301, query string kept)
+  # (only for the visitor's request, not when Apache internally serves the 404 page)
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
   RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
   RewriteRule ^ / [R=301,L]
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
   RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
   # one address per page: /services/ -> /services
@@ -69,8 +74,14 @@ ErrorDocument 404 /404.html
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType image/x-icon "access plus 30 days"
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+# ---------- Compression (text files shrink 70-80%) ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
 </IfModule>

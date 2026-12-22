@@ -1,0 +1,24 @@
+{
+  "_help": "Site-wide settings. Change a value, then run: python3 tools/build.py   (leave a value empty to hide what depends on it)",
+
+  "domain": "https://machxel.com",
+  "legal_name": "MachXel Technologies SMC Pvt Limited",
+  "email": "info@machxel.com",
+  "linkedin": "https://www.linkedin.com/company/machxeltechnologies/",
+
+  "whatsapp_number": "",
+  "_whatsapp_number": "W1: digits only, international format, e.g. 923001234567. Empty = no WhatsApp buttons anywhere.",
+  "whatsapp_message": "Hi MachXel, I found you on machxel.com and would like to discuss a project.",
+
+  "booking_url": "",
+  "_booking_url": "W2: Calendly / Google Calendar link for the free 20-minute call. Empty = 'Book a 20-minute call' opens the contact page.",
+
+  "ga_id": "",
+  "_ga_id": "W9: Google Analytics 4 Measurement ID (G-XXXXXXX). Empty = no analytics.",
+
+  "company_no": "",
+  "_company_no": "W7: SECP company registration number. Empty = not shown.",
+
+  "show_pricing_faq": false,
+  "_show_pricing_faq": "W10: set true once Wasim confirms the prices, to publish FAQ question 4."
+}

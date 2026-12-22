@@ -34,6 +34,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Pages are built from src/ (run python3 tools/build.py if this fails)
+        run: |
+          pip install --quiet pillow
+          python3 tools/build.py --check
+
       - name: Links, images, CSP, SRI, sitemap, private email
         run: python3 tests/check_site.py
 
@@ -85,6 +90,25 @@ jobs:
       - name: Browser tests (all pages, both themes, desktop and mobile)
         run: python tests/smoke.py http://localhost:8088
 
+      - name: Lighthouse scores (home page, mobile)
+        run: |
+          for page in "" industries; do
+            npx --yes lighthouse@12 "http://localhost:8088/$page" --quiet --form-factor=mobile \
+              --chrome-flags="--headless=new --no-sandbox" --output=json --output=html \
+              --output-path="./lighthouse/${page:-home}"
+            node -e "const r=require('./lighthouse/${page:-home}.report.json'); \
+              console.log('/${page}'); \
+              for (const c of Object.values(r.categories)) console.log('  ' + c.title.padEnd(16), Math.round(c.score * 100)); \
+              console.log('  LCP             ', r.audits['largest-contentful-paint'].displayValue)"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lighthouse/
+          if-no-files-found: ignore
+
       - name: Apache error log
         if: failure()
         run: sudo tail -n 50 /var/log/apache2/error.log
@@ -123,6 +147,8 @@ jobs:
             **/.git*/**
             .github/**
             tests/**
+            src/**
+            tools/**
             README.md
             **/mail-config.php
 

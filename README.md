@@ -1,24 +1,50 @@
 # MachXel Technologies website
 
 Static website (HTML, CSS, JavaScript) with one PHP script for the contact form.
-No build step and no frameworks. Pages use clean URLs (`/services`, not `/services.html`).
+Pages use clean URLs (`/services`, not `/services.html`).
+
+## Editing the site
+
+The `*.html` files in the root are **generated**. Do not edit them by hand: edit the
+source and run the build (Python 3 + Pillow):
+
+```bash
+python3 tools/build.py        # rebuilds every page, sitemap.xml and the CSP in .htaccess
+```
+
+| To change | Edit |
+|---|---|
+| A page's content, title or description | `src/pages/<page>.html` (JSON header at the top) |
+| Header, footer, closing call-to-action, meta tags | `tools/build.py` |
+| WhatsApp number, booking link, Google Analytics ID, company number | `tools/site.json` |
+| Service names/descriptions, FAQ questions | `tools/content.py` |
+| Photos | put the original JPG in `src/img/`, run `python3 tools/images.py`, then build |
+
+`tools/site.json` controls what shows: leave a value empty and everything that depends
+on it stays hidden (no WhatsApp buttons without a number, "Book a call" opens the contact
+page until there is a booking link, no analytics without an ID).
+
+The pipeline fails if the root pages are out of date with their sources.
 
 ## Files
 
 ```
-index.html  services.html  work.html  about.html  careers.html  contact.html
-404.html             page shown for missing URLs (set up in .htaccess)
+*.html               built pages (home, services hub, 11 service pages, industries, work, about,
+                     careers, contact, faq, 404)
+src/pages/           page sources          src/img/   original photos (not uploaded)
+tools/               build script, settings, shared content (not uploaded)
 robots.txt           search-engine rules + sitemap location
-sitemap.xml          list of pages for search engines (update the domain if it changes)
+sitemap.xml          built list of pages for search engines
 favicon.ico          browser tab icon (assets/favicon.svg is the source)
-.htaccess            clean URLs, HTTPS redirect, security headers, 404 page, blocks private files (Apache)
+.htaccess            clean URLs, HTTPS redirect, security headers, 404 page, compression, blocks private files
 css/mx.css           all styles, dark + light themes (colour tokens at the top)
 js/mx-ui.js          theme toggle, smooth scrolling, animations, sliders, contact form
-js/mx-scene.js       animated colour-glow background (three.js)
-php/contact.php      contact form handler (emails info@machxel.com)
+js/mx-scene.js       3D colour-glow background (three.js), loaded on large screens only
+js/analytics.js      Google Analytics 4 + lead events, included only when site.json has a ga_id
+php/contact.php      contact form handler
 php/.htaccess        only contact.php can be reached from the web
-assets/              images, logos (light + dark theme), icons
-tests/               automated checks used by the CI/CD pipeline (never uploaded)
+assets/              WebP photos (3 sizes each), logos, icons, link-preview image
+tests/               automated checks used by the CI/CD pipeline (not uploaded)
 .github/workflows/   the CI/CD pipeline
 ```
 
@@ -39,7 +65,8 @@ Opening the HTML files directly (double-click) or `php -S` will not follow the c
 ## Tests
 
 ```bash
-python3 tests/check_site.py                    # links, images, CSP, SRI, sitemap
+python3 tools/build.py --check                 # built pages match their sources
+python3 tests/check_site.py                    # links, images, CSP, SRI, sitemap, banned wording
 npm ci --prefix tests && npm run lint --prefix tests   # JavaScript lint
 sudo bash tests/serve-apache.sh                # start the site on :8088
 bash tests/http_checks.sh http://localhost:8088        # redirects, 404, headers, form security
@@ -51,8 +78,9 @@ python3 tests/smoke.py http://localhost:8088   # every page, both themes, deskto
 
 `.github/workflows/ci-cd.yml` runs on every push and pull request:
 
-1. **Code checks:** links, images, CSP/SRI, sitemap, PHP syntax, JavaScript lint.
-2. **Server and browser tests:** Apache + PHP with the real `.htaccess`, then Playwright.
+1. **Code checks:** pages built from source, links, images, CSP/SRI, sitemap, PHP syntax, JavaScript lint.
+2. **Server and browser tests:** Apache + PHP with the real `.htaccess`, then Playwright on every
+   page (both themes, desktop and phones), then Lighthouse scores (report downloadable from the run).
 3. **Deploy** (pushes to `main` only, after the tests pass): uploads the changed files to
    the hosting over FTPS, then checks the live site.
 

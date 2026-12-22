@@ -5,8 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vj7oIMwzK8+Lj7eGcQR2GduOlUbmrO+Jhto9QcPW1y4=' 'sha256-araGxE7guO/fLcCT2YoRsNTmVdq9FiDSdLXDO6d/Sww='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>About Us at MachXel Technologies | The Team Behind the Systems</title>
-  <meta name="description" content="Meet MachXel Technologies: a team of IT engineers, AI specialists, data scientists, and product designers building software that runs modern businesses.">
+  <title>About MachXel Technologies | Who We Are</title>
+  <meta name="description" content="MachXel Technologies SMC Pvt Limited is an AI and software company registered in Pakistan, with team members in Pakistan, the USA and Oman.">
+  <link rel="canonical" href="https://machxel.com/about">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MachXel Technologies">
+  <meta property="og:title" content="About MachXel Technologies | Who We Are">
+  <meta property="og:description" content="MachXel Technologies SMC Pvt Limited is an AI and software company registered in Pakistan, with team members in Pakistan, the USA and Oman.">
+  <meta property="og:url" content="https://machxel.com/about">
+  <meta property="og:image" content="https://machxel.com/assets/img/og-machxel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About MachXel Technologies | Who We Are">
+  <meta name="twitter:description" content="MachXel Technologies SMC Pvt Limited is an AI and software company registered in Pakistan, with team members in Pakistan, the USA and Oman.">
+  <meta name="twitter:image" content="https://machxel.com/assets/img/og-machxel.jpg">
   <meta name="theme-color" content="#08080A">
   <script>
     /* apply the saved / system theme before first paint (no flash) */
@@ -26,9 +39,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-  <!-- Three.js import map (ES modules from jsDelivr) -->
+  <!-- Three.js import map (the 3D background loads only on large screens) -->
   <script type="importmap">
   {
     "imports": {
@@ -63,6 +76,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="./">Home</a>
         <a href="services">Services</a>
+        <a href="industries">Industries</a>
         <a href="work">Work</a>
         <a href="about" class="is-active" aria-current="page">About</a>
         <a href="contact">Contact</a>
@@ -73,7 +87,8 @@
           <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
         </button>
-        <a href="contact" class="btn btn--primary btn--sm magnetic">Start a project
+        <a href="contact" class="btn btn--ghost btn--sm header-book">Book a 20-minute call</a>
+        <a href="contact#contactForm" class="btn btn--primary btn--sm magnetic">Start a project
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
@@ -85,9 +100,14 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <a href="./">Home <small>01</small></a>
     <a href="services">Services <small>02</small></a>
-    <a href="work">Work <small>03</small></a>
-    <a href="about">About <small>04</small></a>
-    <a href="contact">Contact <small>05</small></a>
+    <a href="industries">Industries <small>03</small></a>
+    <a href="work">Work <small>04</small></a>
+    <a href="about" aria-current="page">About <small>05</small></a>
+    <a href="contact">Contact <small>06</small></a>
+    <div class="mobile-menu-actions">
+      <a href="contact" class="btn btn--primary">Book a 20-minute call</a>
+      
+    </div>
   </nav>
 
   <div class="page">
@@ -100,7 +120,7 @@
         <p class="lede reveal">Founded on a simple frustration: too many IT and AI projects end as impressive demos or disconnected pilots. We deliver systems that ship, integrate, and hold up in production.</p>
       </div>
       <div class="spin-badge" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><defs><path id="badgePath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#badgePath">MachXel Technologies · Since 2019 · 14 countries ·</textPath></text></svg>
+        <svg viewBox="0 0 200 200"><defs><path id="badgePath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#badgePath" textLength="500" lengthAdjust="spacing">MACHXEL TECHNOLOGIES · AI &amp; SOFTWARE ·</textPath></text></svg>
         <span class="spin-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
       </div>
     </section>
@@ -116,17 +136,17 @@
             <p style="margin-top:1rem;color:var(--muted)">Today we are a distributed team of IT engineers, AI specialists, data scientists, and designers working across time zones with one shared rule: every sprint ends with something a user can touch.</p>
           </div>
           <div class="about-stats gauges reveal">
-            <div class="cell" style="--pct:1"><svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="52"/><circle class="g-bar" cx="60" cy="60" r="52"/></svg><div class="val"><span class="counter" data-target="2019">0</span></div><p>Founded</p></div>
-            <div class="cell" style="--pct:.72"><svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="52"/><circle class="g-bar" cx="60" cy="60" r="52"/></svg><div class="val"><span class="counter" data-target="28">0</span>+</div><p>Team members</p></div>
-            <div class="cell" style="--pct:.56"><svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="52"/><circle class="g-bar" cx="60" cy="60" r="52"/></svg><div class="val"><span class="counter" data-target="14">0</span></div><p>Countries served</p></div>
+            <div class="cell" style="--pct:1"><svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="52"/><circle class="g-bar" cx="60" cy="60" r="52"/></svg><div class="val val--text">PK</div><p>Registered in Pakistan</p></div>
+            <div class="cell" style="--pct:1"><svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="52"/><circle class="g-bar" cx="60" cy="60" r="52"/></svg><div class="val val--text">3</div><p>Team in Pakistan, USA &amp; Oman</p></div>
+            <div class="cell" style="--pct:1"><svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="52"/><circle class="g-bar" cx="60" cy="60" r="52"/></svg><div class="val val--text">4h+</div><p>Daily overlap with your team</p></div>
           </div>
         </div>
         <div class="collage">
           <div class="collage-ring" aria-hidden="true"></div>
-          <figure class="polaroid p1" data-speed="-.10"><img src="assets/img/team-meeting.jpg" alt="MachXel team in a meeting" loading="lazy"><span class="tape" aria-hidden="true"></span></figure>
-          <figure class="polaroid p2" data-speed=".14"><img src="assets/img/workspace.jpg" alt="Developer at work" loading="lazy"><span class="tape" aria-hidden="true"></span></figure>
-          <figure class="polaroid p3" data-speed=".08"><img src="assets/img/team-collab.jpg" alt="Team collaborating on a plan" loading="lazy"><span class="tape" aria-hidden="true"></span></figure>
-          <figure class="polaroid p4" data-speed="-.16"><img src="assets/img/office.jpg" alt="MachXel office" loading="lazy"><span class="tape" aria-hidden="true"></span></figure>
+          <figure class="polaroid p1" data-speed="-.10"><img src="assets/img/team-meeting-960.webp" srcset="assets/img/team-meeting-480.webp 480w, assets/img/team-meeting-960.webp 960w, assets/img/team-meeting-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="Team meeting around a table"><span class="tape" aria-hidden="true"></span></figure>
+          <figure class="polaroid p2" data-speed=".14"><img src="assets/img/workspace-960.webp" srcset="assets/img/workspace-480.webp 480w, assets/img/workspace-960.webp 960w, assets/img/workspace-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="Engineer working on code at a desk"><span class="tape" aria-hidden="true"></span></figure>
+          <figure class="polaroid p3" data-speed=".08"><img src="assets/img/team-collab-960.webp" srcset="assets/img/team-collab-480.webp 480w, assets/img/team-collab-960.webp 960w, assets/img/team-collab-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="Team working together around a laptop"><span class="tape" aria-hidden="true"></span></figure>
+          <figure class="polaroid p4" data-speed="-.16"><img src="assets/img/office-960.webp" srcset="assets/img/office-480.webp 480w, assets/img/office-960.webp 960w, assets/img/office-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="641" loading="lazy" decoding="async" alt="Modern office workspace"><span class="tape" aria-hidden="true"></span></figure>
         </div>
       </div>
     </section>
@@ -175,19 +195,33 @@
       </div>
     </section>
 
-    <!-- Team: arch portraits -->
-    <section class="sec" data-hue="violet" data-scene="edgeR" aria-label="Leadership">
+    <!-- Leadership: only real, named people -->
+    <section class="sec" data-hue="violet" data-scene="edgeR" aria-label="Who you will work with">
       <div class="container">
         <div class="section-head center">
           <span class="kicker reveal">Leadership</span>
-          <h2 data-split>The people you will <em class="serif-it accent">actually work with.</em></h2>
-          <p class="lede reveal">No hand-offs to junior teams. The leads you meet on the first call stay on your project until launch.</p>
+          <h2 data-split>Who you will <em class="serif-it accent">work with.</em></h2>
         </div>
-        <div class="team-grid arches">
-          <div class="team-card glare reveal"><div class="t-avatar"><img src="assets/img/p1.jpg" alt="Wasim Ahmad" loading="lazy"></div><div class="body"><strong>Wasim Ahmad</strong><span>Founder &amp; CEO</span></div></div>
-          <div class="team-card glare reveal"><div class="t-avatar"><img src="assets/img/p2.jpg" alt="Team member" loading="lazy"></div><div class="body"><strong>Chief Technology Officer</strong><span>ML Engineering &amp; AI</span></div></div>
-          <div class="team-card glare reveal"><div class="t-avatar"><img src="assets/img/p3.jpg" alt="Team member" loading="lazy"></div><div class="body"><strong>Head of Engineering</strong><span>Platforms &amp; Integrations</span></div></div>
-          <div class="team-card glare reveal"><div class="t-avatar"><img src="assets/img/p4.jpg" alt="Team member" loading="lazy"></div><div class="body"><strong>Head of Design</strong><span>Product UX</span></div></div>
+        <div class="team-grid arches team-grid--solo">
+          <div class="team-card glare reveal"><div class="t-avatar"><img src="assets/img/p1-600.webp" srcset="assets/img/p1-480.webp 480w, assets/img/p1-600.webp 600w" sizes="(max-width: 700px) 100vw, 50vw" width="600" height="900" loading="lazy" decoding="async" alt="Wasim Ahmad"></div><div class="body"><strong>Wasim Ahmad</strong><span>Founder &amp; CEO</span></div></div>
+        </div>
+        <p class="lede center team-note reveal">Wasim leads MachXel with a team of engineers and designers in Pakistan, the USA and Oman.</p>
+      </div>
+    </section>
+
+    <!-- Company facts (item 18): confirmed details only -->
+    <section class="sec facts-sec" data-hue="amber" data-scene="edgeL" aria-label="Company facts">
+      <div class="container">
+        <div class="facts reveal">
+          <h2>Company facts</h2>
+          <dl>
+            <div><dt>Legal name</dt><dd>MachXel Technologies SMC Pvt Limited</dd></div>
+            <div><dt>Registered in</dt><dd>Pakistan</dd></div>
+            <div><dt>Team</dt><dd>Pakistan, California (USA) and Oman</dd></div>
+            <div><dt>Founder</dt><dd>Wasim Ahmad</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:info@machxel.com">info@machxel.com</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer">MachXel Technologies company page</a></dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -197,9 +231,9 @@
       <div class="container split">
         <div class="culture-media reveal">
           <div class="split-media blob-mask" data-parallax>
-            <img src="assets/img/dashboard.jpg" alt="Analytics dashboard" loading="lazy">
+            <img src="assets/img/dashboard-960.webp" srcset="assets/img/dashboard-480.webp 480w, assets/img/dashboard-960.webp 960w, assets/img/dashboard-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="Business dashboard with charts and live data">
           </div>
-          <span class="sticker s1" aria-hidden="true"><b>8+</b> yrs</span>
+          <span class="sticker s1" aria-hidden="true"><b>Senior</b> leads</span>
           <span class="sticker s2" aria-hidden="true"><b>4h</b> overlap</span>
           <span class="sticker s3" aria-hidden="true"><b>3–6</b> per pod</span>
         </div>
@@ -208,7 +242,7 @@
           <h2 data-split style="margin:1.2rem 0 1rem">Small teams, senior people, <em class="serif-it accent">serious accountability.</em></h2>
           <p class="reveal" style="color:var(--muted)">Each project is run by a pod of three to six specialists with a single accountable lead. That keeps decisions fast and quality high.</p>
           <ul class="checklist reveal">
-            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Average engineer experience: 8+ years</strong><span>Includes former staff from leading tech companies and research labs.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Senior people on every project</strong><span>The leads you meet on the first call stay on your project until launch.</span></div></li>
             <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Remote-first, overlap guaranteed</strong><span>At least four hours of working-time overlap with your team, every day.</span></div></li>
             <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Documentation as a deliverable</strong><span>Architecture notes, runbooks, and hand-over sessions are part of every project.</span></div></li>
           </ul>
@@ -217,28 +251,41 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="sec cta-sec" data-hue="rose" data-scene="cta" style="padding-top:0">
+    <section class="sec where-sec" data-hue="cyan" data-scene="edgeL" aria-label="Where we work">
+      <div class="container">
+        <div class="where reveal">
+          <span class="kicker">Where we work</span>
+          <h2>Remote-first, <em class="serif-it accent">with real overlap.</em></h2>
+          <p>MachXel Technologies SMC Pvt Limited is registered in Pakistan, with team members in Pakistan, California (USA) and Oman. We work with clients remotely, with at least four hours of working-time overlap with your team every day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec cta-sec" data-hue="rose" data-scene="cta" aria-label="Get in touch">
       <div class="container">
         <div class="has-bg cta-band glare reveal">
-            <div class="card-bg" aria-hidden="true"><img src="assets/img/team-meeting.jpg" alt="" loading="lazy"></div>
-          <span class="kicker">Join us</span>
-          <h2 data-split>We're always looking for <em class="serif-it">exceptional people.</em></h2>
-          <p>If you care about shipping real IT and AI products with a team that values craft and honesty, we'd love to hear from you.</p>
-          <div class="row-cta"><a href="contact" class="btn btn--white btn--lg magnetic">Say hello <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div class="card-bg" aria-hidden="true"><img src="assets/img/team-meeting-960.webp" srcset="assets/img/team-meeting-480.webp 480w, assets/img/team-meeting-960.webp 960w, assets/img/team-meeting-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt=""></div>
+          <span class="kicker">Get in touch</span>
+          <h2 data-split>Tell us the problem. <em class="serif-it">We'll suggest the simplest fix.</em></h2>
+          <p>The first call is free and takes 20 minutes. A senior engineer replies within one business day.</p>
+          <div class="row-cta">
+            <a href="contact" class="btn btn--white btn--lg magnetic">Book a 20-minute call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            
+            <a href="mailto:info@machxel.com" class="btn btn--dark btn--lg">Email us</a>
+            <a href="contact#contactForm" class="btn btn--dark btn--lg">Start a project</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
   <footer class="footer" aria-label="Footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <a href="./" class="brand brand--footer" aria-label="MachXel Technologies home">
-            <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56">
-            <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56">
+            <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56" loading="lazy">
+            <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56" loading="lazy">
           </a>
           <p>An IT &amp; AI software company building enterprise systems, agentic AI, and modern products for ambitious businesses worldwide.</p>
           <ul class="tag-line" aria-label="Technologies">
@@ -246,38 +293,49 @@
           </ul>
         </div>
         <div>
-          <h4>Company</h4>
+          <h2 class="footer-h">Company</h2>
           <ul>
             <li><a href="about">About us</a></li>
-            <li><a href="work">Case studies</a></li>
+            <li><a href="industries">Industries</a></li>
+            <li><a href="work">Example builds</a></li>
             <li><a href="./#process">Our process</a></li>
             <li><a href="careers">Careers</a></li>
+            <li><a href="faq">FAQ</a></li>
             <li><a href="contact">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h4>Services</h4>
+          <h2 class="footer-h">Services</h2>
           <ul>
-            <li><a href="services#erp">ERP Integration</a></li>
-            <li><a href="services#agentic">Agentic AI</a></li>
-            <li><a href="services#genai">LLM &amp; GenAI</a></li>
-            <li><a href="services#web">Web &amp; SaaS</a></li>
-            <li><a href="services#mobile">Mobile Apps</a></li>
-            <li><a href="services#cloud">Cloud &amp; Security</a></li>
+            <li><a href="erp-integration">ERP Integration</a></li>
+            <li><a href="agentic-ai">Agentic AI</a></li>
+            <li><a href="llm-genai-apps">LLM & GenAI Apps</a></li>
+            <li><a href="machine-learning">Machine Learning</a></li>
+            <li><a href="web-saas">Web & SaaS</a></li>
+            <li><a href="mobile-apps">Mobile Apps</a></li>
+            <li><a href="automation-rpa">Automation & RPA</a></li>
+            <li><a href="cloud-security">Cloud & Security</a></li>
+            <li><a href="ai-cctv-site-monitoring">AI CCTV & Site Monitoring</a></li>
+            <li><a href="cv-screening">CV Screening</a></li>
+            <li><a href="white-label-ai">White-label AI</a></li>
           </ul>
         </div>
         <div>
-          <h4>Connect</h4>
+          <h2 class="footer-h">Connect</h2>
           <ul>
+            
+            <li><a href="contact">Book a free 20-minute call</a></li>
             <li><a href="mailto:info@machxel.com">info@machxel.com</a></li>
             <li><a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer" aria-label="MachXel Technologies on LinkedIn (opens in a new tab)">LinkedIn</a></li>
           </ul>
         </div>
       </div>
 
+      <p class="footer-legal">MachXel Technologies SMC Pvt Limited · Registered in Pakistan · <a href="mailto:info@machxel.com">info@machxel.com</a> · <a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+
       <div class="footer-bottom">
-        <span>&copy; <span id="year">2026</span> MachXel Technologies. All rights reserved.</span>
-        <span class="time" id="footerClock" aria-label="Local time">--:-- PKT</span>
+        <span>&copy; <span data-year>2026</span> MachXel Technologies SMC Pvt Limited. All rights reserved.</span>
+        <span class="time" data-clock aria-label="Local time in Pakistan">PKT (GMT+5)</span>
         <button class="to-top magnetic" id="toTop">Back to top
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         </button>
@@ -285,12 +343,12 @@
     </div>
   </footer>
   </div><!-- /.page -->
+  
 
   <!-- Libraries (order matters: GSAP → ScrollTrigger → Lenis → site scripts) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="js/mx-ui.js"></script>
-  <script type="module" src="js/mx-scene.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="js/mx-ui.js" defer></script>
 </body>
 </html>

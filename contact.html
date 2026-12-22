@@ -5,8 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vj7oIMwzK8+Lj7eGcQR2GduOlUbmrO+Jhto9QcPW1y4=' 'sha256-araGxE7guO/fLcCT2YoRsNTmVdq9FiDSdLXDO6d/Sww='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Contact MachXel Technologies | Start Your Project</title>
-  <meta name="description" content="Get in touch with MachXel Technologies to discuss your ERP integration, agentic AI, custom software, or automation project. Free consultation, reply within one business day.">
+  <title>Contact MachXel | Book a Free 20-Minute Call</title>
+  <meta name="description" content="Reach MachXel by WhatsApp, email or a free 20-minute call. A senior engineer replies within one business day.">
+  <link rel="canonical" href="https://machxel.com/contact">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MachXel Technologies">
+  <meta property="og:title" content="Contact MachXel | Book a Free 20-Minute Call">
+  <meta property="og:description" content="Reach MachXel by WhatsApp, email or a free 20-minute call. A senior engineer replies within one business day.">
+  <meta property="og:url" content="https://machxel.com/contact">
+  <meta property="og:image" content="https://machxel.com/assets/img/og-machxel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact MachXel | Book a Free 20-Minute Call">
+  <meta name="twitter:description" content="Reach MachXel by WhatsApp, email or a free 20-minute call. A senior engineer replies within one business day.">
+  <meta name="twitter:image" content="https://machxel.com/assets/img/og-machxel.jpg">
   <meta name="theme-color" content="#08080A">
   <script>
     /* apply the saved / system theme before first paint (no flash) */
@@ -26,9 +39,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-  <!-- Three.js import map (ES modules from jsDelivr) -->
+  <!-- Three.js import map (the 3D background loads only on large screens) -->
   <script type="importmap">
   {
     "imports": {
@@ -63,6 +76,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="./">Home</a>
         <a href="services">Services</a>
+        <a href="industries">Industries</a>
         <a href="work">Work</a>
         <a href="about">About</a>
         <a href="contact" class="is-active" aria-current="page">Contact</a>
@@ -73,7 +87,8 @@
           <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
         </button>
-        <a href="contact" class="btn btn--primary btn--sm magnetic">Start a project
+        <a href="contact" class="btn btn--ghost btn--sm header-book">Book a 20-minute call</a>
+        <a href="contact#contactForm" class="btn btn--primary btn--sm magnetic">Start a project
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
@@ -85,9 +100,14 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <a href="./">Home <small>01</small></a>
     <a href="services">Services <small>02</small></a>
-    <a href="work">Work <small>03</small></a>
-    <a href="about">About <small>04</small></a>
-    <a href="contact">Contact <small>05</small></a>
+    <a href="industries">Industries <small>03</small></a>
+    <a href="work">Work <small>04</small></a>
+    <a href="about">About <small>05</small></a>
+    <a href="contact" aria-current="page">Contact <small>06</small></a>
+    <div class="mobile-menu-actions">
+      <a href="contact" class="btn btn--primary">Book a 20-minute call</a>
+      
+    </div>
   </nav>
 
   <div class="page">
@@ -111,36 +131,37 @@
       <div class="container contact-grid">
         <div>
           <h2 data-split>Prefer to <em class="serif-it accent">reach out directly?</em></h2>
-          <p class="lead-dark reveal">Email us with your project, and the form gives us the best head start. We reply within one business day.</p>
-          <div class="info-cards bento">
+          <p class="lead-dark reveal">Pick whatever suits you. The form gives us the best head start, and a senior engineer replies within one business day.</p>
+          <div class="info-cards bento contact-ways">
+            
+            <a href="contact" class="info-card tile reveal">
+              <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg></div>
+              <div><strong>Call</strong><span>Book a free 20-minute call at a time that suits you.</span><span class="tile-btn">Book a call</span></div>
+              <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
             <a href="mailto:info@machxel.com" class="info-card tile reveal">
               <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7 10-7"/></svg></div>
-              <div><strong>Email us</strong><span>info@machxel.com</span></div>
-            <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+              <div><strong>Email</strong><span>Send us your requirements or documents.</span><span class="tile-btn">info@machxel.com</span></div>
+              <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
             <a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer" class="info-card tile reveal">
               <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
-              <div><strong>LinkedIn</strong><span>Follow MachXel Technologies</span></div><span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
-            <div class="info-card tile tile--map reveal">
-              <div class="map-art" aria-hidden="true">
-                <svg viewBox="0 0 300 160" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M10 120 C60 90, 80 140, 130 110 S220 60, 290 90" opacity=".55"/>
-                  <path d="M30 20 L90 60 L80 150 M90 60 L200 40 L230 150 M200 40 L280 10 M150 50 L160 150" opacity=".35"/>
-                  <path d="M0 80 H300 M150 0 V160" stroke-dasharray="3 6" opacity=".35"/>
-                  <circle cx="210" cy="61" r="34" stroke-dasharray="4 5" opacity=".6"/>
-                </svg>
-                <span class="map-pin"></span>
-              </div>
-              <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-              <div><strong>Headquarters</strong><span>2819 Emil Ct, Woodbridge, Virginia 22191, United States</span></div>
-            </div>
+              <div><strong>LinkedIn</strong><span>Follow MachXel and see our updates.</span><span class="tile-btn">LinkedIn</span></div>
+              <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
           </div>
           <ol class="next-steps reveal">
-            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Within one business day</strong><span>We review your brief and reply, and it comes from a senior engineer, not a sales rep.</span></div></li>
-            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Free 30-minute discovery call</strong><span>Initial thoughts, rough scope, and next steps. No strings attached.</span></div></li>
-            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>A written proposal</strong><span>Scope, timeline, and fixed pricing you can actually act on.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Within one business day</strong><span>A senior engineer replies, not a sales rep.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Free 20-minute call</strong><span>We understand the problem and suggest the simplest fix.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>A written proposal</strong><span>Scope, timeline and fixed price.</span></div></li>
           </ol>
+          <div class="facts facts--compact reveal">
+            <h2>Company details</h2>
+            <dl>
+              <div><dt>Company</dt><dd>MachXel Technologies SMC Pvt Limited</dd></div>
+              <div><dt>Registered</dt><dd>Pakistan</dd></div>
+              <div><dt>Address</dt><dd>2819 Emil Ct, Woodbridge, Virginia 22191, United States</dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:info@machxel.com">info@machxel.com</a></dd></div>
+            </dl>
+          </div>
         </div>
-
         <div class="contact-form-card form-glow reveal">
           <h3>Start a project</h3>
           <p class="hint">Three fields. That's all we need to get the conversation going.</p>
@@ -148,18 +169,18 @@
           <form id="contactForm" action="php/contact.php" method="POST" novalidate>
             <div class="field">
               <label for="name">Name</label>
-              <div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input type="text" id="name" name="name" maxlength="120" placeholder="Jane Doe" required autocomplete="name"></div>
-              <div class="err">Please enter your name.</div>
+              <div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input type="text" id="name" name="name" aria-describedby="name-err" maxlength="120" placeholder="Jane Doe" required autocomplete="name"></div>
+              <div class="err" id="name-err" aria-live="polite">Please enter your name.</div>
             </div>
             <div class="field">
               <label for="email">Email</label>
-              <div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7 10-7"/></svg><input type="email" id="email" name="email" maxlength="200" placeholder="jane@company.com" required autocomplete="email"></div>
-              <div class="err">Please enter a valid email address.</div>
+              <div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7 10-7"/></svg><input type="email" id="email" name="email" aria-describedby="email-err" maxlength="200" placeholder="jane@company.com" required autocomplete="email"></div>
+              <div class="err" id="email-err" aria-live="polite">Please enter a valid email address.</div>
             </div>
             <div class="field">
               <label for="message">What's on your mind</label>
-              <div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><textarea id="message" name="message" maxlength="5000" rows="4" placeholder="Tell us what you're building and what you'd like to achieve." required></textarea></div>
-              <div class="err">Please add a few words so we can reply to the right thing.</div>
+              <div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><textarea id="message" name="message" aria-describedby="message-err" maxlength="5000" rows="4" placeholder="Tell us what you're building and what you'd like to achieve." required></textarea></div>
+              <div class="err" id="message-err" aria-live="polite">Please add a few words so we can reply to the right thing.</div>
             </div>
             <!-- Honeypot -->
             <div class="hp" aria-hidden="true">
@@ -178,30 +199,61 @@
       </div>
     </section>
 
-    <!-- Global reach strip -->
-    <section class="sec sec-alt cta-sec" data-hue="coral" data-scene="edgeL" aria-label="Global reach">
+    <section class="sec where-sec" data-hue="cyan" data-scene="edgeL" aria-label="Where we work">
       <div class="container">
-        <div class="cta-band has-globe glare reveal">
-          <div class="globe-wrap" aria-hidden="true"><canvas class="globe"></canvas></div>
-          <span class="kicker">Global reach</span>
-          <h2 data-split>Working with clients in <em class="serif-it">14+ countries.</em></h2>
-          <p>United States · United Kingdom · UAE · Germany · Canada · Australia · Singapore · and more.</p>
+        <div class="where reveal">
+          <span class="kicker">Where we work</span>
+          <h2>Remote-first, <em class="serif-it accent">with real overlap.</em></h2>
+          <p>MachXel Technologies SMC Pvt Limited is registered in Pakistan, with team members in Pakistan, California (USA) and Oman. We work with clients remotely, with at least four hours of working-time overlap with your team every day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec faq-sec" data-hue="teal" data-scene="center" aria-label="Common questions">
+      <div class="container faq-wrap">
+        <div class="section-head center">
+          <span class="kicker reveal">FAQ</span>
+          <h2 data-split>Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary><h3>How does a project start?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>You send us a message or book a free 20-minute call. A senior engineer replies within one business day. After the call we send a written proposal with the scope, timeline and price, before any work starts.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>How long does a project take?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>Most projects follow four steps: two weeks to understand your systems, two weeks to agree the plan, usually 6 to 12 weeks to build, then support after launch. You get a working feature every one to two weeks and a demo every Friday.</p></div>
+          </details>
+        </div>
+        <p class="faq-more reveal"><a href="faq" class="link-arrow">All questions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </section>
+
+    <section class="sec cta-sec" data-hue="rose" data-scene="cta" aria-label="Get in touch">
+      <div class="container">
+        <div class="has-bg cta-band glare reveal">
+          <div class="card-bg" aria-hidden="true"><img src="assets/img/team-collab-960.webp" srcset="assets/img/team-collab-480.webp 480w, assets/img/team-collab-960.webp 960w, assets/img/team-collab-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt=""></div>
+          <span class="kicker">Get in touch</span>
+          <h2 data-split>Tell us the problem. <em class="serif-it">We'll suggest the simplest fix.</em></h2>
+          <p>The first call is free and takes 20 minutes. A senior engineer replies within one business day.</p>
           <div class="row-cta">
-            <a href="./" class="btn btn--white btn--lg magnetic">Back to home <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="contact" class="btn btn--white btn--lg magnetic">Book a 20-minute call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            
+            <a href="mailto:info@machxel.com" class="btn btn--dark btn--lg">Email us</a>
+            <a href="contact#contactForm" class="btn btn--dark btn--lg">Start a project</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
   <footer class="footer" aria-label="Footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <a href="./" class="brand brand--footer" aria-label="MachXel Technologies home">
-            <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56">
-            <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56">
+            <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56" loading="lazy">
+            <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56" loading="lazy">
           </a>
           <p>An IT &amp; AI software company building enterprise systems, agentic AI, and modern products for ambitious businesses worldwide.</p>
           <ul class="tag-line" aria-label="Technologies">
@@ -209,38 +261,49 @@
           </ul>
         </div>
         <div>
-          <h4>Company</h4>
+          <h2 class="footer-h">Company</h2>
           <ul>
             <li><a href="about">About us</a></li>
-            <li><a href="work">Case studies</a></li>
+            <li><a href="industries">Industries</a></li>
+            <li><a href="work">Example builds</a></li>
             <li><a href="./#process">Our process</a></li>
             <li><a href="careers">Careers</a></li>
+            <li><a href="faq">FAQ</a></li>
             <li><a href="contact">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h4>Services</h4>
+          <h2 class="footer-h">Services</h2>
           <ul>
-            <li><a href="services#erp">ERP Integration</a></li>
-            <li><a href="services#agentic">Agentic AI</a></li>
-            <li><a href="services#genai">LLM &amp; GenAI</a></li>
-            <li><a href="services#web">Web &amp; SaaS</a></li>
-            <li><a href="services#mobile">Mobile Apps</a></li>
-            <li><a href="services#cloud">Cloud &amp; Security</a></li>
+            <li><a href="erp-integration">ERP Integration</a></li>
+            <li><a href="agentic-ai">Agentic AI</a></li>
+            <li><a href="llm-genai-apps">LLM & GenAI Apps</a></li>
+            <li><a href="machine-learning">Machine Learning</a></li>
+            <li><a href="web-saas">Web & SaaS</a></li>
+            <li><a href="mobile-apps">Mobile Apps</a></li>
+            <li><a href="automation-rpa">Automation & RPA</a></li>
+            <li><a href="cloud-security">Cloud & Security</a></li>
+            <li><a href="ai-cctv-site-monitoring">AI CCTV & Site Monitoring</a></li>
+            <li><a href="cv-screening">CV Screening</a></li>
+            <li><a href="white-label-ai">White-label AI</a></li>
           </ul>
         </div>
         <div>
-          <h4>Connect</h4>
+          <h2 class="footer-h">Connect</h2>
           <ul>
+            
+            <li><a href="contact">Book a free 20-minute call</a></li>
             <li><a href="mailto:info@machxel.com">info@machxel.com</a></li>
             <li><a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer" aria-label="MachXel Technologies on LinkedIn (opens in a new tab)">LinkedIn</a></li>
           </ul>
         </div>
       </div>
 
+      <p class="footer-legal">MachXel Technologies SMC Pvt Limited · Registered in Pakistan · <a href="mailto:info@machxel.com">info@machxel.com</a> · <a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+
       <div class="footer-bottom">
-        <span>&copy; <span id="year">2026</span> MachXel Technologies. All rights reserved.</span>
-        <span class="time" id="footerClock" aria-label="Local time">--:-- PKT</span>
+        <span>&copy; <span data-year>2026</span> MachXel Technologies SMC Pvt Limited. All rights reserved.</span>
+        <span class="time" data-clock aria-label="Local time in Pakistan">PKT (GMT+5)</span>
         <button class="to-top magnetic" id="toTop">Back to top
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         </button>
@@ -248,12 +311,12 @@
     </div>
   </footer>
   </div><!-- /.page -->
+  
 
   <!-- Libraries (order matters: GSAP → ScrollTrigger → Lenis → site scripts) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="js/mx-ui.js"></script>
-  <script type="module" src="js/mx-scene.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="js/mx-ui.js" defer></script>
 </body>
 </html>

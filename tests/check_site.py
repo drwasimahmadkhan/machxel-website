@@ -9,6 +9,7 @@ Fails (exit 1) when any of these break:
   * the CSP in every page is identical, matches .htaccess, and allows each inline script by its sha256 hash
   * sitemap.xml lists only pages that exist, and every public page is in it
   * the private enquiry inbox never appears in public files
+  * no sample client names, unfilled placeholders or "30-minute discovery call" (change pack 1)
 """
 import base64
 import hashlib
@@ -21,6 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = sorted(p.name for p in ROOT.glob('*.html'))
 PUBLIC = [p for p in PAGES if p != '404.html']
 PRIVATE_INBOX = re.compile(r'[\w.+-]+@gmail\.com', re.I)
+# change pack: sample client names, placeholders and outdated wording must never reach a page
+BANNED = re.compile(r'Northwind|Halcyon|Whitfield|Priya Raman|Jonas Keller|Northgate|Orbit Retail|Brightline|Meridian Bank|'
+                    r'Arclight|Stark &amp; Vale|Fieldnote|\[WASIM|\{\{|<!--if:|<!--include:|30-minute discovery', re.I)
 errors = []
 
 
@@ -32,6 +36,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.assets, self.scripts, self.inline = set(), [], [], [], []
+        self.ldjson = 0
         self.csp = None
         self._in_script = False
 
@@ -53,6 +58,8 @@ class Page(HTMLParser):
         if tag == 'script':
             if a.get('src'):
                 self.scripts.append(a)
+            elif a.get('type') == 'application/ld+json':
+                self.ldjson += 1  # data for search engines, never executed, so not subject to script CSP
             else:
                 self._in_script = True
                 self.inline.append('')
@@ -143,6 +150,11 @@ for loc in re.findall(r'<loc>https?://[^/]+(/[^<]*)</loc>', sitemap):
 for pg in PUBLIC:
     if pg not in listed:
         err(f'sitemap.xml is missing {pg}')
+
+# banned wording (see BANNED)
+for name in PAGES:
+    for m in BANNED.finditer((ROOT / name).read_text(encoding='utf-8')):
+        err(f'{name}: must not contain "{m.group(0)}"')
 
 # the private inbox stays in the PHP backend only
 for f in [*PAGES, 'js/mx-ui.js', 'js/mx-scene.js', 'css/mx.css', 'sitemap.xml', 'robots.txt']:
