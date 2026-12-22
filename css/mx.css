@@ -898,8 +898,21 @@ html.webgl-ready #webgl {
 }
 @keyframes hero-rise {
   from {
-    transform: translateY(18px);
-    opacity: 0;
+    transform: translateY(18px); /* movement only: the text is readable from the first paint */
+  }
+}
+/* header slides in from the first paint too (no JavaScript wait) */
+.header-inner {
+  animation: header-in 1.3s var(--ease) 0.1s backwards; /* no fill afterwards: keeps the glass backdrop untouched */
+}
+@keyframes header-in {
+  from {
+    transform: translateY(-30px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-inner {
+    animation: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

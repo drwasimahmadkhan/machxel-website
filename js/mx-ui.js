@@ -955,7 +955,6 @@
   gsap.to('#progressBar', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
   if (!reduce) {
-    gsap.from('.header-inner', { y: -30, opacity: 0, duration: 1.3, ease: 'expo.out', delay: 0.1 });
     if (slides.length) {
       gsap.from(['.hero-topbar', '.hero-meta', '.hero-progress'], {
         opacity: 0,
