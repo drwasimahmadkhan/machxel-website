@@ -194,8 +194,7 @@
   let heroInView = true,
     hovering = false;
   let updatePause = () => {},
-    restartHero = () => {},
-    heroIntro = () => {};
+    restartHero = () => {};
   if (slides.length) {
     const dots = $$('.hero-dot'),
       panels = $$('.hero-vpanel');
@@ -266,6 +265,7 @@
     function go(n) {
       n = (n + slides.length) % slides.length;
       if (n === cur) return;
+      $('#heroSlides').classList.remove('hero-intro'); // the first slide's CSS entrance is done; GSAP takes over
       const prev = slides[cur],
         next = slides[n];
       cur = n;
@@ -301,7 +301,6 @@
       updatePause();
     });
     document.addEventListener('visibilitychange', updatePause);
-    heroIntro = () => animIn(slides[0], 0.25);
     // swipe left / right on touch screens
     let tx = 0,
       ty = 0;
@@ -925,7 +924,8 @@
     layer.setAttribute('aria-hidden', 'true');
     const isHero = sec.classList.contains('hero');
     const dense = !!document.querySelector('.hero'); // the home page gets a richer scatter
-    const count = isHero ? (dense ? 8 : 5) : dense ? 11 : 7;
+    const full = isHero ? (dense ? 8 : 5) : dense ? 11 : 7;
+    const count = innerWidth < 700 ? Math.ceil(full / 2) : full; // lighter on phones
     for (let k = 0; k < count; k++) {
       let type = ORDER[(si * 5 + k * 3) % ORDER.length];
       if (k === 0) type = 'blob'; // every section gets one soft colour blob
@@ -973,7 +973,6 @@
         delay: 0.2,
       });
       gsap.from('.hero-thumbs', { scale: 0.4, opacity: 0, rotate: -20, duration: 1.4, ease: 'expo.out', delay: 0.9 });
-      heroIntro();
     }
   }
   if (slides.length) {
@@ -1088,7 +1087,7 @@
   // Depth parallax for illustrations and collage pieces
   if (!reduce)
     $$('[data-speed]').forEach((el) => {
-      if (innerWidth < 900 && el.classList.contains('polaroid')) return; // keep the collage still on small screens
+      if (innerWidth < 900 && el.matches('.polaroid, .deco')) return; // still on small screens: saves ~100 scroll triggers
       const sp = parseFloat(el.dataset.speed) || 0;
       const host = el.closest('section') || el;
       gsap.fromTo(

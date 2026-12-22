@@ -90,7 +90,7 @@ def csp():
         connect += ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com']
         img += ['https://*.google-analytics.com', 'https://*.googletagmanager.com']
     return ('default-src \'self\'; script-src ' + ' '.join(script) +
-            "; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; "
+            "; style-src 'self' 'unsafe-inline'; font-src 'self'; "
             'img-src ' + ' '.join(img) + '; connect-src ' + ' '.join(connect) +
             "; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'")
 
@@ -245,10 +245,9 @@ def head(meta):
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Three.js import map (the 3D background loads only on large screens) -->
   <script type="importmap">{IMPORTMAP}</script>
