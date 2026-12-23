@@ -76,7 +76,7 @@ jobs:
       - name: Server checks (redirects, 404, headers, private files, contact form)
         run: bash tests/http_checks.sh http://localhost:8088
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
