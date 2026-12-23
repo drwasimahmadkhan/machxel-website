@@ -24,16 +24,20 @@
     }
   };
 
-  /* ---------- Year + PKT clock ---------- */
-  const yearEl = $('#year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-  const clockEl = $('#footerClock');
-  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Karachi' });
-  const tickClock = () => {
-    if (clockEl) clockEl.textContent = fmt.format(new Date()) + ' PKT';
-  };
-  tickClock();
-  setInterval(tickClock, 15000);
+  /* ---------- Footer year + Pakistan time ---------- */
+  $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+  const clockEl = $('[data-clock]');
+  if (clockEl) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Karachi' });
+    const tickClock = () => (clockEl.textContent = fmt.format(new Date()) + ' PKT');
+    tickClock();
+    setInterval(tickClock, 30000);
+  }
+
+  /* ---------- 3D background: large screens only (saves ~0.7 MB of three.js on phones) ---------- */
+  const sceneUrl = new URL('mx-scene.js', document.currentScript.src).href;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  if (innerWidth >= 1024 && !reduce && !saveData) import(sceneUrl).catch(() => html.classList.add('no-webgl'));
 
   /* ---------- Theme toggle ---------- */
   const themeBtn = $('#themeToggle');
@@ -190,8 +194,7 @@
   let heroInView = true,
     hovering = false;
   let updatePause = () => {},
-    restartHero = () => {},
-    heroIntro = () => {};
+    restartHero = () => {};
   if (slides.length) {
     const dots = $$('.hero-dot'),
       panels = $$('.hero-vpanel');
@@ -262,6 +265,7 @@
     function go(n) {
       n = (n + slides.length) % slides.length;
       if (n === cur) return;
+      $('#heroSlides').classList.remove('hero-intro'); // the first slide's CSS entrance is done; GSAP takes over
       const prev = slides[cur],
         next = slides[n];
       cur = n;
@@ -297,7 +301,6 @@
       updatePause();
     });
     document.addEventListener('visibilitychange', updatePause);
-    heroIntro = () => animIn(slides[0], 0.25);
     // swipe left / right on touch screens
     let tx = 0,
       ty = 0;
@@ -765,160 +768,6 @@
     ).observe(g),
   );
 
-  /* ---------- Rotating dotted globe (contact) ---------- */
-  const globeCanvas = $('canvas.globe');
-  if (globeCanvas) {
-    const g = globeCanvas.getContext('2d');
-    const small = innerWidth < 700;
-    const N = small ? 650 : 1100;
-    const pts = [];
-    for (let i = 0; i < N; i++) {
-      // Fibonacci sphere
-      const y = 1 - (i / (N - 1)) * 2,
-        r = Math.sqrt(1 - y * y),
-        th = i * 2.399963;
-      pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
-    }
-    const ll = (lat, lon) => {
-      const a = (lat * Math.PI) / 180,
-        b = (lon * Math.PI) / 180;
-      return [Math.cos(a) * Math.sin(b), Math.sin(a), Math.cos(a) * Math.cos(b)];
-    };
-    // HQ (Virginia) + the markets named on the page
-    const CITIES = [
-      [38.6, -77.3],
-      [51.5, -0.1],
-      [25.2, 55.3],
-      [52.5, 13.4],
-      [43.7, -79.4],
-      [-33.9, 151.2],
-      [1.35, 103.8],
-    ].map((c) => ll(c[0], c[1]));
-    let cols = [],
-      text = '#fff';
-    const readCols = () => {
-      const cs = getComputedStyle(html);
-      cols = ['--c-rose', '--c-cyan', '--c-amber', '--c-teal', '--c-violet', '--c-coral', '--c-rose'].map((v) =>
-        cs.getPropertyValue(v).trim(),
-      );
-      text = cs.getPropertyValue('--text').trim();
-    };
-    readCols();
-    addEventListener('themechange', () => setTimeout(readCols, 50));
-    let W = 0,
-      H = 0,
-      dpr = 1,
-      rot = 0,
-      gIn = false;
-    const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      W = globeCanvas.clientWidth;
-      H = globeCanvas.clientHeight;
-      globeCanvas.width = W * dpr;
-      globeCanvas.height = H * dpr;
-    };
-    size();
-    addEventListener('resize', size);
-    new IntersectionObserver(([e]) => {
-      gIn = e.isIntersecting;
-    }).observe(globeCanvas);
-    const tiltX = 0.38,
-      ct = Math.cos(tiltX),
-      st = Math.sin(tiltX);
-    const proj = (p, cr, sr) => {
-      const x = p[0] * cr + p[2] * sr,
-        z0 = -p[0] * sr + p[2] * cr; // rotate Y
-      const y = p[1] * ct - z0 * st,
-        z = p[1] * st + z0 * ct; // tilt X
-      return [x, y, z];
-    };
-    const slerp = (a, b, t) => {
-      const d = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])),
-        s = Math.sin(d) || 1;
-      const k1 = Math.sin((1 - t) * d) / s,
-        k2 = Math.sin(t * d) / s;
-      return [a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2, a[2] * k1 + b[2] * k2];
-    };
-    let t0 = performance.now();
-    const draw = (now) => {
-      requestAnimationFrame(draw);
-      if (!gIn || !W) return;
-      const dt = Math.min(50, now - t0);
-      t0 = now;
-      if (!reduce) rot += dt * 0.00012;
-      const cr = Math.cos(rot),
-        sr = Math.sin(rot),
-        Rg = Math.min(W, H) * 0.42,
-        cx = W / 2,
-        cy = H / 2;
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.clearRect(0, 0, W, H);
-      // atmosphere
-      const halo = g.createRadialGradient(cx, cy, Rg * 0.7, cx, cy, Rg * 1.25);
-      halo.addColorStop(0, 'transparent');
-      halo.addColorStop(0.6, cols[1] + '22');
-      halo.addColorStop(1, 'transparent');
-      g.fillStyle = halo;
-      g.beginPath();
-      g.arc(cx, cy, Rg * 1.25, 0, 7);
-      g.fill();
-      // dots
-      g.fillStyle = text;
-      for (const p of pts) {
-        const [x, y, z] = proj(p, cr, sr);
-        if (z < -0.15) continue;
-        g.globalAlpha = 0.14 + 0.7 * Math.max(0, z);
-        const ds = 1.4 + 1.4 * Math.max(0, z);
-        g.fillRect(cx + x * Rg - ds / 2, cy - y * Rg - ds / 2, ds, ds);
-      }
-      // arcs from HQ to each market
-      const hq = CITIES[0];
-      for (let c = 1; c < CITIES.length; c++) {
-        g.strokeStyle = cols[c];
-        g.lineWidth = 2.2;
-        g.globalAlpha = 1;
-        g.beginPath();
-        let started = false;
-        const phase = (now / 2600 + c * 0.17) % 1;
-        for (let i = 0; i <= 40; i++) {
-          const t = i / 40;
-          if (t > phase + 0.02 && phase < 0.98) break;
-          const p = slerp(hq, CITIES[c], t),
-            lift = 1 + 0.22 * Math.sin(Math.PI * t);
-          const [x, y, z] = proj([p[0] * lift, p[1] * lift, p[2] * lift], cr, sr);
-          if (z < 0) {
-            started = false;
-            continue;
-          }
-          const X = cx + x * Rg,
-            Y = cy - y * Rg;
-          started ? g.lineTo(X, Y) : (g.moveTo(X, Y), (started = true));
-        }
-        g.stroke();
-      }
-      // pulsing city markers
-      CITIES.forEach((p, i) => {
-        const [x, y, z] = proj(p, cr, sr);
-        if (z < 0) return;
-        const X = cx + x * Rg,
-          Y = cy - y * Rg,
-          pulse = (now / 1400 + i * 0.3) % 1;
-        g.globalAlpha = 1 - pulse;
-        g.strokeStyle = cols[i];
-        g.lineWidth = 2;
-        g.beginPath();
-        g.arc(X, Y, 4 + pulse * 16, 0, 7);
-        g.stroke();
-        g.globalAlpha = 1;
-        g.fillStyle = cols[i];
-        g.beginPath();
-        g.arc(X, Y, i ? 4 : 6, 0, 7);
-        g.fill();
-      });
-      g.globalAlpha = 1;
-    };
-    requestAnimationFrame(draw);
-  }
 
   /* ---------- Contact form ---------- */
   const form = $('#contactForm');
@@ -930,8 +779,10 @@
       msg.className = 'form-msg ' + (ok ? 'ok' : 'bad');
     };
     const q = new URLSearchParams(location.search);
-    if (q.get('sent') === '1')
+    if (q.get('sent') === '1') {
       say('Thank you! Your message has been sent. We will reply within one business day.', true);
+      dispatchEvent(new CustomEvent('mx:contact-sent'));
+    }
     else if (q.get('error')) {
       // only show our own wording: never echo text taken from the URL
       const ERR = {
@@ -942,6 +793,10 @@
       say(ERR[q.get('error')] || ERR.send, false);
     }
 
+    const mark = (el, bad) => {
+      el.closest('.field').classList.toggle('has-error', bad);
+      el.setAttribute('aria-invalid', String(bad));
+    };
     const check = (el) => {
       const v = el.value.trim();
       const bad =
@@ -950,7 +805,7 @@
           : el.name === 'message'
             ? v.length < 10
             : v.length < 2;
-      el.closest('.field').classList.toggle('has-error', bad);
+      mark(el, bad);
       return !bad;
     };
     $$('input[required], textarea[required]', form).forEach((el) => {
@@ -997,6 +852,7 @@
           if (data.success) {
             say(data.message, true);
             form.reset();
+            dispatchEvent(new CustomEvent('mx:contact-sent')); // picked up by analytics.js when enabled
             const card = form.closest('.contact-form-card');
             if (card) {
               card.classList.remove('is-sent');
@@ -1008,7 +864,7 @@
             if (data.code === 'validation')
               (data.fields || []).forEach((n) => {
                 const el = form.querySelector(`[name="${n}"]`);
-                if (el) el.closest('.field').classList.add('has-error');
+                if (el) mark(el, true);
               });
           }
         })
@@ -1068,7 +924,8 @@
     layer.setAttribute('aria-hidden', 'true');
     const isHero = sec.classList.contains('hero');
     const dense = !!document.querySelector('.hero'); // the home page gets a richer scatter
-    const count = isHero ? (dense ? 8 : 5) : dense ? 11 : 7;
+    const full = isHero ? (dense ? 8 : 5) : dense ? 11 : 7;
+    const count = innerWidth < 700 ? Math.ceil(full / 2) : full; // lighter on phones
     for (let k = 0; k < count; k++) {
       let type = ORDER[(si * 5 + k * 3) % ORDER.length];
       if (k === 0) type = 'blob'; // every section gets one soft colour blob
@@ -1089,29 +946,8 @@
     sec.prepend(layer);
   });
 
-  /* ---------- Counters (about) ---------- */
-  const counters = $$('.counter');
-  const runCounter = (c) => {
-    const target = parseInt(c.dataset.target, 10) || 0;
-    if (!hasGSAP || reduce) {
-      c.textContent = target;
-      return;
-    }
-    const start = target > 1000 ? target - 40 : 0; // years tick up from a nearby value
-    const o = { v: start };
-    gsap.to(o, {
-      v: target,
-      duration: 2,
-      ease: 'expo.out',
-      onUpdate: () => {
-        c.textContent = Math.round(o.v);
-      },
-    });
-  };
-
   if (!hasGSAP) {
     html.classList.add('no-gsap');
-    counters.forEach(runCounter);
     return;
   }
 
@@ -1119,7 +955,6 @@
   gsap.to('#progressBar', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
   if (!reduce) {
-    gsap.from('.header-inner', { y: -30, opacity: 0, duration: 1.3, ease: 'expo.out', delay: 0.1 });
     if (slides.length) {
       gsap.from(['.hero-topbar', '.hero-meta', '.hero-progress'], {
         opacity: 0,
@@ -1137,7 +972,6 @@
         delay: 0.2,
       });
       gsap.from('.hero-thumbs', { scale: 0.4, opacity: 0, rotate: -20, duration: 1.4, ease: 'expo.out', delay: 0.9 });
-      heroIntro();
     }
   }
   if (slides.length) {
@@ -1239,18 +1073,6 @@
     });
   }
 
-  // Counters fire when visible
-  counters.forEach((c) =>
-    new IntersectionObserver(
-      ([e], o) => {
-        if (e.isIntersecting) {
-          runCounter(c);
-          o.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    ).observe(c),
-  );
 
   // Drawing rules (process steps, values)
   $$('.step-row').forEach((r) => {
@@ -1264,7 +1086,7 @@
   // Depth parallax for illustrations and collage pieces
   if (!reduce)
     $$('[data-speed]').forEach((el) => {
-      if (innerWidth < 900 && el.classList.contains('polaroid')) return; // keep the collage still on small screens
+      if (innerWidth < 900 && el.matches('.polaroid, .deco')) return; // still on small screens: saves ~100 scroll triggers
       const sp = parseFloat(el.dataset.speed) || 0;
       const host = el.closest('section') || el;
       gsap.fromTo(
@@ -1319,7 +1141,7 @@
       el.classList.remove('is-hover');
     });
   };
-  $$('.t-card, .team-card, .plan').forEach((c) => tilt(c, 7));
+  $$('.team-card, .plan').forEach((c) => tilt(c, 7));
   $$('.cta-band').forEach((c) => tilt(c, 4));
   tilt($('#heroVisual'), 10);
 

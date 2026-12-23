@@ -3,10 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vj7oIMwzK8+Lj7eGcQR2GduOlUbmrO+Jhto9QcPW1y4=' 'sha256-araGxE7guO/fLcCT2YoRsNTmVdq9FiDSdLXDO6d/Sww='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vj7oIMwzK8+Lj7eGcQR2GduOlUbmrO+Jhto9QcPW1y4=' 'sha256-araGxE7guO/fLcCT2YoRsNTmVdq9FiDSdLXDO6d/Sww='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Work at MachXel Technologies | Case Studies in ERP, Agentic AI &amp; Software</title>
-  <meta name="description" content="Case studies from MachXel Technologies: ERP integration, agentic AI, LLM apps, machine learning, web & mobile products, and intelligent automation.">
+  <title>Our Work | Projects and Example Builds | MachXel</title>
+  <meta name="description" content="ERP integration, AI agents, document automation, forecasting, and web and mobile apps: the kinds of systems MachXel builds.">
+  <link rel="canonical" href="https://machxel.com/work">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MachXel Technologies">
+  <meta property="og:title" content="Our Work | Projects and Example Builds | MachXel">
+  <meta property="og:description" content="ERP integration, AI agents, document automation, forecasting, and web and mobile apps: the kinds of systems MachXel builds.">
+  <meta property="og:url" content="https://machxel.com/work">
+  <meta property="og:image" content="https://machxel.com/assets/img/og-machxel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Our Work | Projects and Example Builds | MachXel">
+  <meta name="twitter:description" content="ERP integration, AI agents, document automation, forecasting, and web and mobile apps: the kinds of systems MachXel builds.">
+  <meta name="twitter:image" content="https://machxel.com/assets/img/og-machxel.jpg">
   <meta name="theme-color" content="#08080A">
   <script>
     /* apply the saved / system theme before first paint (no flash) */
@@ -23,12 +36,11 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Three.js import map (ES modules from jsDelivr) -->
+  <!-- Three.js import map (the 3D background loads only on large screens) -->
   <script type="importmap">
   {
     "imports": {
@@ -63,6 +75,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="./">Home</a>
         <a href="services">Services</a>
+        <a href="industries">Industries</a>
         <a href="work" class="is-active" aria-current="page">Work</a>
         <a href="about">About</a>
         <a href="contact">Contact</a>
@@ -73,7 +86,8 @@
           <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
         </button>
-        <a href="contact" class="btn btn--primary btn--sm magnetic">Start a project
+        <a href="contact" class="btn btn--ghost btn--sm header-book">Book a 20-minute call</a>
+        <a href="contact#contactForm" class="btn btn--primary btn--sm magnetic">Start a project
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
@@ -85,9 +99,14 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <a href="./">Home <small>01</small></a>
     <a href="services">Services <small>02</small></a>
-    <a href="work">Work <small>03</small></a>
-    <a href="about">About <small>04</small></a>
-    <a href="contact">Contact <small>05</small></a>
+    <a href="industries">Industries <small>03</small></a>
+    <a href="work" aria-current="page">Work <small>04</small></a>
+    <a href="about">About <small>05</small></a>
+    <a href="contact">Contact <small>06</small></a>
+    <div class="mobile-menu-actions">
+      <a href="contact" class="btn btn--primary">Book a 20-minute call</a>
+      
+    </div>
   </nav>
 
   <div class="page">
@@ -95,15 +114,16 @@
     <section class="page-hero" data-hue="violet" data-scene="pagehero">
       <div class="hero-media" aria-hidden="true"><div class="hero-grid-lines"></div></div>
       <div class="container">
-        <span class="kicker reveal">Case studies</span>
-        <h1 data-split>Work that ships <em>and pays for itself.</em></h1>
-        <p class="lede reveal">A selection of projects across ERP integration, agentic AI, machine learning, and modern software. Filter by what matters to you.</p>
+        <span class="kicker reveal">Our work</span>
+        <h1 data-split>Example <em>builds</em></h1>
+        <p class="lede reveal">These examples show the kinds of systems we build, across ERP integration, agentic AI, machine learning and modern software. Filter by what matters to you.</p>
       </div>
     </section>
 
-    <section class="work" data-hue="teal" data-scene="top" aria-label="Case studies">
+    <section class="work" data-hue="teal" data-scene="top" aria-label="Example builds">
       <div class="container">
-        <div class="work-filters reveal" id="workFilters" role="group" aria-label="Filter case studies">
+        <h2 class="sr-only">All example builds</h2>
+        <div class="work-filters reveal" id="workFilters" role="group" aria-label="Filter example builds">
           <button type="button" class="is-active" aria-pressed="true" data-filter="all">All work</button>
           <button type="button" aria-pressed="false" data-filter="erp">ERP</button>
           <button type="button" aria-pressed="false" data-filter="ai">Agentic &amp; GenAI</button>
@@ -115,30 +135,28 @@
       </div>
 
       <!-- Image-based portfolio rail (full-bleed) -->
-      <div class="ring-stage" id="ring" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Case studies. Drag, swipe or use the arrow keys to spin.">
+      <div class="ring-stage" id="ring" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Example builds. Drag, swipe or use the arrow keys to spin.">
         <div class="ring-floor" aria-hidden="true"></div>
         <div class="ring">
         <article class="case glare" data-cat="erp">
           <div class="case-media">
-            <img src="assets/img/dashboard.jpg" alt="ERP analytics dashboard" loading="lazy">
+            <img src="assets/img/dashboard-960.webp" srcset="assets/img/dashboard-480.webp 480w, assets/img/dashboard-960.webp 960w, assets/img/dashboard-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="ERP analytics dashboard">
             <span class="case-cat">ERP</span>
-            <span class="case-yr">2026</span>
           </div>
           <div class="case-body">
-            <span class="co">Halcyon Logistics</span>
+            <span class="co">Example build: logistics company</span>
             <h3>SAP → e-commerce unification</h3>
-            <p>Real-time inventory and order sync between SAP S/4HANA and three storefronts, replacing 20 hours of manual exports a week.</p>
+            <p>Real-time inventory and order sync between SAP S/4HANA and three storefronts.</p>
           </div>
         </article>
 
         <article class="case glare" data-cat="ai">
           <div class="case-media">
-            <img src="assets/img/robot.jpg" alt="Agentic AI support agents" loading="lazy">
+            <img src="assets/img/robot-960.webp" srcset="assets/img/robot-480.webp 480w, assets/img/robot-960.webp 960w, assets/img/robot-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="Agentic AI support agents">
             <span class="case-cat">Agentic AI</span>
-            <span class="case-yr">2026</span>
           </div>
           <div class="case-body">
-            <span class="co">Northgate Fintech</span>
+            <span class="co">Example build: fintech support team</span>
             <h3>Autonomous support agents</h3>
             <p>A multi-agent system that triages, resolves, and escalates tickets, with human approval on refunds and exceptions.</p>
           </div>
@@ -146,12 +164,11 @@
 
         <article class="case glare" data-cat="mobile">
           <div class="case-media">
-            <img src="assets/img/mobile.jpg" alt="Field service mobile app" loading="lazy">
+            <img src="assets/img/mobile-960.webp" srcset="assets/img/mobile-480.webp 480w, assets/img/mobile-960.webp 960w, assets/img/mobile-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="Field service mobile app">
             <span class="case-cat">Mobile + AI</span>
-            <span class="case-yr">2025</span>
           </div>
           <div class="case-body">
-            <span class="co">Brightline Health</span>
+            <span class="co">Example build: healthcare field team</span>
             <h3>Field-service app with on-device vision</h3>
             <p>Technicians photograph equipment on site; on-device ML classifies faults and pre-fills work orders, fully offline.</p>
           </div>
@@ -159,25 +176,23 @@
 
         <article class="case glare" data-cat="ml">
           <div class="case-media">
-            <img src="assets/img/analytics.jpg" alt="Demand forecasting visualisation" loading="lazy">
+            <img src="assets/img/analytics-960.webp" srcset="assets/img/analytics-480.webp 480w, assets/img/analytics-960.webp 960w, assets/img/analytics-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="684" loading="lazy" decoding="async" alt="Demand forecasting visualisation">
             <span class="case-cat">ML &amp; Data</span>
-            <span class="case-yr">2025</span>
           </div>
           <div class="case-body">
-            <span class="co">Orbit Retail</span>
+            <span class="co">Example build: retail chain</span>
             <h3>Retail demand-forecasting engine</h3>
-            <p>Machine learning pipeline forecasting demand across 400 stores, retrained weekly with full MLOps monitoring.</p>
+            <p>Machine learning pipeline forecasting demand across every store, retrained weekly with full MLOps monitoring.</p>
           </div>
         </article>
 
         <article class="case glare" data-cat="web">
           <div class="case-media">
-            <img src="assets/img/code.jpg" alt="Multi-tenant SaaS platform" loading="lazy">
+            <img src="assets/img/code-960.webp" srcset="assets/img/code-480.webp 480w, assets/img/code-960.webp 960w, assets/img/code-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="Multi-tenant SaaS platform">
             <span class="case-cat">Web &amp; SaaS</span>
-            <span class="case-yr">2024</span>
           </div>
           <div class="case-body">
-            <span class="co">Meridian Bank</span>
+            <span class="co">Example build: bank analytics</span>
             <h3>Multi-tenant analytics SaaS</h3>
             <p>Custom platform with row-level tenant isolation, real-time streaming, and a self-serve billing layer.</p>
           </div>
@@ -185,12 +200,11 @@
 
         <article class="case glare" data-cat="automation">
           <div class="case-media">
-            <img src="assets/img/circuit.jpg" alt="Document automation pipeline" loading="lazy">
+            <img src="assets/img/circuit-960.webp" srcset="assets/img/circuit-480.webp 480w, assets/img/circuit-960.webp 960w, assets/img/circuit-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="Document automation pipeline">
             <span class="case-cat">Intelligent Automation</span>
-            <span class="case-yr">2025</span>
           </div>
           <div class="case-body">
-            <span class="co">Northwind Freight</span>
+            <span class="co">Example build: freight company</span>
             <h3>Logistics document automation</h3>
             <p>OCR + LLM pipeline that extracts, validates, and posts shipping documents straight into the ERP.</p>
           </div>
@@ -198,12 +212,11 @@
 
         <article class="case glare" data-cat="erp">
           <div class="case-media">
-            <img src="assets/img/dashboard.jpg" alt="ERP dashboard" loading="lazy">
+            <img src="assets/img/dashboard-960.webp" srcset="assets/img/dashboard-480.webp 480w, assets/img/dashboard-960.webp 960w, assets/img/dashboard-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="ERP dashboard">
             <span class="case-cat">ERP Migration</span>
-            <span class="case-yr">2024</span>
           </div>
           <div class="case-body">
-            <span class="co">Arclight Health</span>
+            <span class="co">Example build: healthcare ERP</span>
             <h3>Oracle E-Business → Fusion migration</h3>
             <p>Zero-downtime cutover plan, custom migration middleware, and a parallel-run period with automated reconciliation.</p>
           </div>
@@ -211,25 +224,23 @@
 
         <article class="case glare" data-cat="ai">
           <div class="case-media">
-            <img src="assets/img/abstract.jpg" alt="RAG knowledge assistant" loading="lazy">
+            <img src="assets/img/abstract-960.webp" srcset="assets/img/abstract-480.webp 480w, assets/img/abstract-960.webp 960w, assets/img/abstract-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="639" loading="lazy" decoding="async" alt="RAG knowledge assistant">
             <span class="case-cat">LLM / GenAI</span>
-            <span class="case-yr">2024</span>
           </div>
           <div class="case-body">
-            <span class="co">Stark &amp; Vale LLP</span>
+            <span class="co">Example build: law firm</span>
             <h3>RAG knowledge assistant for a law firm</h3>
-            <p>Secure, citation-backed chat over 30 years of case files and policy documents, deployed in six weeks.</p>
+            <p>Secure, citation-backed chat over the firm's case files and policy documents.</p>
           </div>
         </article>
 
         <article class="case glare" data-cat="web">
           <div class="case-media">
-            <img src="assets/img/mobile.jpg" alt="Mobile storefront" loading="lazy">
+            <img src="assets/img/mobile-960.webp" srcset="assets/img/mobile-480.webp 480w, assets/img/mobile-960.webp 960w, assets/img/mobile-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="Mobile storefront">
             <span class="case-cat">Web &amp; SaaS</span>
-            <span class="case-yr">2023</span>
           </div>
           <div class="case-body">
-            <span class="co">Fieldnote</span>
+            <span class="co">Example build: online store</span>
             <h3>Headless e-commerce platform</h3>
             <p>High-traffic storefront on a modern stack, connected to Dynamics 365 and a custom fulfillment engine.</p>
           </div>
@@ -239,42 +250,42 @@
 
       <div class="container">
         <div class="rail-foot">
-          <div class="ring-counter" aria-live="polite"><b id="ringNow">01</b> / <span id="ringTotal">06</span></div>
+          <div class="ring-counter" aria-live="polite"><b id="ringNow">01</b> / <span id="ringTotal">09</span></div>
           <div class="rail-progress" aria-hidden="true"><i id="railBar"></i></div>
           <div class="rail-nav">
-            <button type="button" class="rail-btn" data-dir="-1" aria-label="Previous case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-            <button type="button" class="rail-btn" data-dir="1" aria-label="Next case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+            <button type="button" class="rail-btn" data-dir="-1" aria-label="Previous example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" class="rail-btn" data-dir="1" aria-label="Next example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="sec cta-sec" data-hue="rose" data-scene="cta">
+    <section class="sec cta-sec" data-hue="rose" data-scene="cta" aria-label="Get in touch">
       <div class="container">
         <div class="has-bg cta-band glare reveal">
-            <div class="card-bg" aria-hidden="true"><img src="assets/img/workspace.jpg" alt="" loading="lazy"></div>
-          <span class="kicker">Want results like these?</span>
-          <h2 data-split>Every project starts with a <em class="serif-it">free discovery call.</em></h2>
-          <p>Tell us where it hurts, whether that's slow processes, disconnected systems, or ideas that need building.</p>
+          <div class="card-bg" aria-hidden="true"><img src="assets/img/workspace-960.webp" srcset="assets/img/workspace-480.webp 480w, assets/img/workspace-960.webp 960w, assets/img/workspace-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt=""></div>
+          <span class="kicker">Get in touch</span>
+          <h2 data-split>Tell us the problem. <em class="serif-it">We'll suggest the simplest fix.</em></h2>
+          <p>The first call is free and takes 20 minutes. A senior engineer replies within one business day.</p>
           <div class="row-cta">
-            <a href="contact" class="btn btn--white btn--lg magnetic">Start a conversation
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            <a href="contact" class="btn btn--white btn--lg magnetic">Book a 20-minute call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            
+            <a href="mailto:info@machxel.com" class="btn btn--dark btn--lg">Email us</a>
+            <a href="contact#contactForm" class="btn btn--dark btn--lg">Start a project</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
   <footer class="footer" aria-label="Footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <a href="./" class="brand brand--footer" aria-label="MachXel Technologies home">
-            <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56">
-            <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56">
+            <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56" loading="lazy">
+            <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56" loading="lazy">
           </a>
           <p>An IT &amp; AI software company building enterprise systems, agentic AI, and modern products for ambitious businesses worldwide.</p>
           <ul class="tag-line" aria-label="Technologies">
@@ -282,38 +293,49 @@
           </ul>
         </div>
         <div>
-          <h4>Company</h4>
+          <h2 class="footer-h">Company</h2>
           <ul>
             <li><a href="about">About us</a></li>
-            <li><a href="work">Case studies</a></li>
+            <li><a href="industries">Industries</a></li>
+            <li><a href="work">Example builds</a></li>
             <li><a href="./#process">Our process</a></li>
             <li><a href="careers">Careers</a></li>
+            <li><a href="faq">FAQ</a></li>
             <li><a href="contact">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h4>Services</h4>
+          <h2 class="footer-h">Services</h2>
           <ul>
-            <li><a href="services#erp">ERP Integration</a></li>
-            <li><a href="services#agentic">Agentic AI</a></li>
-            <li><a href="services#genai">LLM &amp; GenAI</a></li>
-            <li><a href="services#web">Web &amp; SaaS</a></li>
-            <li><a href="services#mobile">Mobile Apps</a></li>
-            <li><a href="services#cloud">Cloud &amp; Security</a></li>
+            <li><a href="erp-integration">ERP Integration</a></li>
+            <li><a href="agentic-ai">Agentic AI</a></li>
+            <li><a href="llm-genai-apps">LLM & GenAI Apps</a></li>
+            <li><a href="machine-learning">Machine Learning</a></li>
+            <li><a href="web-saas">Web & SaaS</a></li>
+            <li><a href="mobile-apps">Mobile Apps</a></li>
+            <li><a href="automation-rpa">Automation & RPA</a></li>
+            <li><a href="cloud-security">Cloud & Security</a></li>
+            <li><a href="ai-cctv-site-monitoring">AI CCTV & Site Monitoring</a></li>
+            <li><a href="cv-screening">CV Screening</a></li>
+            <li><a href="white-label-ai">White-label AI</a></li>
           </ul>
         </div>
         <div>
-          <h4>Connect</h4>
+          <h2 class="footer-h">Connect</h2>
           <ul>
+            
+            <li><a href="contact">Book a free 20-minute call</a></li>
             <li><a href="mailto:info@machxel.com">info@machxel.com</a></li>
             <li><a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer" aria-label="MachXel Technologies on LinkedIn (opens in a new tab)">LinkedIn</a></li>
           </ul>
         </div>
       </div>
 
+      <p class="footer-legal">MachXel Technologies SMC Pvt Limited · Registered in Pakistan · <a href="mailto:info@machxel.com">info@machxel.com</a> · <a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+
       <div class="footer-bottom">
-        <span>&copy; <span id="year">2026</span> MachXel Technologies. All rights reserved.</span>
-        <span class="time" id="footerClock" aria-label="Local time">--:-- PKT</span>
+        <span>&copy; <span data-year>2026</span> MachXel Technologies SMC Pvt Limited. All rights reserved.</span>
+        <span class="time" data-clock aria-label="Local time in Pakistan">PKT (GMT+5)</span>
         <button class="to-top magnetic" id="toTop">Back to top
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         </button>
@@ -321,12 +343,12 @@
     </div>
   </footer>
   </div><!-- /.page -->
+  
 
   <!-- Libraries (order matters: GSAP → ScrollTrigger → Lenis → site scripts) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="js/mx-ui.js"></script>
-  <script type="module" src="js/mx-scene.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="js/mx-ui.js" defer></script>
 </body>
 </html>
