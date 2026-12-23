@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Pages are built from src/ (run python3 tools/build.py if this fails)
         run: |
@@ -63,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Apache with PHP
         run: |
@@ -131,7 +131,7 @@ jobs:
         if: env.HAS_FTP != 'true'
         run: echo "::notice title=Deploy skipped::Add FTP_SERVER, FTP_USERNAME and FTP_PASSWORD secrets to deploy automatically."
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.HAS_FTP == 'true'
 
       - name: Upload changed files over FTPS
