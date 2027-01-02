@@ -73,7 +73,7 @@ CDN = [
     ('https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js', 'sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE'),
     ('https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js', 'sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8'),
 ]
-NAV = [('home', './', 'Home'), ('services', 'services', 'Services'), ('industries', 'industries', 'Industries'),
+NAV = [('home', './', 'Home'), ('product', 'product', 'Product'), ('services', 'services', 'Services'), ('industries', 'industries', 'Industries'),
        ('work', 'work', 'Work'), ('about', 'about', 'About'), ('contact', 'contact', 'Contact')]
 
 
@@ -328,6 +328,7 @@ def footer():
           <h2 class="footer-h">Company</h2>
           <ul>
             <li><a href="about">About us</a></li>
+            <li><a href="product">Our product</a></li>
             <li><a href="industries">Industries</a></li>
             <li><a href="work">Example builds</a></li>
             <li><a href="./#process">Our process</a></li>

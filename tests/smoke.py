@@ -17,7 +17,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8088').rstrip('/')
-PAGES = ['/', '/services', '/industries', '/faq', '/erp-integration', '/ai-cctv-site-monitoring', '/cv-screening',
+PAGES = ['/', '/product', '/services', '/industries', '/faq', '/erp-integration', '/ai-cctv-site-monitoring', '/cv-screening',
          '/white-label-ai', '/work', '/about', '/careers', '/contact']
 PHONE_WIDTHS = [360, 414]  # extra widths from the change pack: only checked for sideways scrolling
 LOCAL_CDN = os.environ.get('MX_LOCAL_CDN')
