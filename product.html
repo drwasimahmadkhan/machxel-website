@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vj7oIMwzK8+Lj7eGcQR2GduOlUbmrO+Jhto9QcPW1y4=' 'sha256-araGxE7guO/fLcCT2YoRsNTmVdq9FiDSdLXDO6d/Sww='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AI CCTV Site Monitoring: Our Product | MachXel</title>
+  <meta name="description" content="A product we are planning: AI that turns site camera footage into a record of vehicles and material, with alerts and reports. Not on sale yet.">
+  <link rel="canonical" href="https://machxel.com/product">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MachXel Technologies">
+  <meta property="og:title" content="AI CCTV Site Monitoring: Our Product | MachXel">
+  <meta property="og:description" content="A product we are planning: AI that turns site camera footage into a record of vehicles and material, with alerts and reports. Not on sale yet.">
+  <meta property="og:url" content="https://machxel.com/product">
+  <meta property="og:image" content="https://machxel.com/assets/img/og-machxel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI CCTV Site Monitoring: Our Product | MachXel">
+  <meta name="twitter:description" content="A product we are planning: AI that turns site camera footage into a record of vehicles and material, with alerts and reports. Not on sale yet.">
+  <meta name="twitter:image" content="https://machxel.com/assets/img/og-machxel.jpg">
+  <meta name="theme-color" content="#08080A">
+  <script>
+    /* apply the saved / system theme before first paint (no flash) */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('mx-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#F4F2EE' : '#08080A');
+    })();
+  </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Three.js import map (the 3D background loads only on large screens) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+    },
+    "integrity": {
+      "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/mx.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Fixed WebGL stage -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="MachXel Technologies home">
+        <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56">
+        <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56">
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="./">Home</a>
+        <a href="product" class="is-active" aria-current="page">Product</a>
+        <a href="services">Services</a>
+        <a href="industries">Industries</a>
+        <a href="work">Work</a>
+        <a href="about">About</a>
+        <a href="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        </button>
+        <a href="contact" class="btn btn--ghost btn--sm header-book">Book a 20-minute call</a>
+        <a href="contact#contactForm" class="btn btn--primary btn--sm magnetic">Start a project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="./">Home <small>01</small></a>
+    <a href="product" aria-current="page">Product <small>02</small></a>
+    <a href="services">Services <small>03</small></a>
+    <a href="industries">Industries <small>04</small></a>
+    <a href="work">Work <small>05</small></a>
+    <a href="about">About <small>06</small></a>
+    <a href="contact">Contact <small>07</small></a>
+    <div class="mobile-menu-actions">
+      <a href="contact" class="btn btn--primary">Book a 20-minute call</a>
+      
+    </div>
+  </nav>
+
+  <div class="page">
+  <main id="main">
+    <section class="page-hero product-hero" data-hue="rose" data-scene="pagehero">
+      <div class="hero-media" aria-hidden="true"><div class="hero-grid-lines"></div></div>
+      <div class="container product-hero-grid">
+        <div>
+          <span class="hero-pill"><span class="pulse"></span> In planning, not on sale yet</span>
+          <h1 data-split>Site cameras that <em>report what matters</em></h1>
+          <p class="lede reveal">Our AI CCTV product will turn gate and site footage into a simple record: which vehicles came in, what material arrived, and what left.</p>
+          <div class="hero-cta-row">
+            <a href="contact#contactForm" class="btn btn--primary btn--lg magnetic">Ask about the pilot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#how" class="btn btn--ghost btn--lg">See how it will work</a>
+          </div>
+        </div>
+        <figure class="product-shot reveal">
+          <img src="assets/img/gate-camera-960.webp" srcset="assets/img/gate-camera-480.webp 480w, assets/img/gate-camera-960.webp 960w, assets/img/gate-camera-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="640" decoding="async" fetchpriority="high" alt="Illustration of a gate camera view. Boxes mark a truck entering the site, its load of three pallets of bricks, and a worker.">
+          <figcaption>Concept illustration of a gate camera view</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" data-hue="coral" data-scene="edgeR" aria-label="The problem">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker reveal">The problem</span>
+          <h2 data-split>Cameras record every hour, <em class="serif-it accent">but nobody watches.</em></h2>
+          <p class="lede reveal">A site with four cameras records 96 hours of video every day. Owners still have no clear view of three things.</p>
+        </div>
+        <ul class="promises promises--three">
+          <li class="promise glare reveal"><span class="num">01</span><strong>Who comes in</strong><span>Vehicles pass the gate all day, and the only trace is hours of footage.</span></li>
+          <li class="promise glare reveal"><span class="num">02</span><strong>What material arrives</strong><span>Deliveries are checked by hand, so they are hard to confirm later.</span></li>
+          <li class="promise glare reveal"><span class="num">03</span><strong>What goes missing</strong><span>When someone notices, finding the moment means searching the recordings.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" data-hue="rose" data-scene="edgeL" aria-label="What it will do">
+      <div class="container record-grid">
+        <div class="record-card reveal">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Example gate record">
+            <table class="record-table">
+              <caption>Example of a daily gate record (concept)</caption>
+              <thead><tr><th scope="col">Time</th><th scope="col">What</th><th scope="col">Way</th><th scope="col">Detail</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><td>08:42</td><td>Truck</td><td>In</td><td>3 brick pallets</td><td>Logged</td></tr>
+                <tr><td>10:15</td><td>Concrete mixer</td><td>In</td><td>40 min on site</td><td>Logged</td></tr>
+                <tr><td>13:05</td><td>Pickup</td><td>Out</td><td>Empty</td><td>Logged</td></tr>
+                <tr class="is-alert"><td>17:48</td><td>Truck</td><td>Out</td><td>Steel bars</td><td><strong>Alert sent</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <span class="kicker reveal">What it will do</span>
+          <h2 data-split>From footage <em class="serif-it accent">to a site record.</em></h2>
+          <ul class="checklist reveal">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Records</strong><span>Vehicles and material entering and leaving the site.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Alerts</strong><span>Sent to your team when something needs a look.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Reports</strong><span>Site activity reports for owners and managers.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>ERP link</strong><span>Records that can flow into SAP, Oracle, Dynamics 365 or Odoo.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt product-anchor" id="how" data-hue="violet" data-scene="edgeR" aria-label="How it will work">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">How it will work</span>
+          <h2 data-split>Video is read on site. <em class="serif-it accent">Only events leave.</em></h2>
+        </div>
+        <ol class="promises">
+          <li class="promise glare reveal"><span class="num">01</span><strong>Cameras at the gate</strong><span>The plan is to add to cameras a site already has.</span></li>
+          <li class="promise glare reveal"><span class="num">02</span><strong>A small computer on site</strong><span>It reads the live video and finds trucks, material and people.</span></li>
+          <li class="promise glare reveal"><span class="num">03</span><strong>Events, not footage</strong><span>Time, type and direction are saved. Full video stays with you.</span></li>
+          <li class="promise glare reveal"><span class="num">04</span><strong>Your team decides</strong><span>The system reports what it saw. People choose what to do next.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" data-hue="teal" data-scene="edgeL" aria-label="Planned technology">
+      <div class="container">
+        <div class="facts tech-facts reveal">
+          <h2>Planned technology</h2>
+          <p>We plan to build the prototype with these NVIDIA tools. We do not use them in a product yet.</p>
+          <dl>
+            <div><dt>DeepStream</dt><dd>Read several camera streams at once, then detect and track objects.</dd></div>
+            <div><dt>TAO Toolkit</dt><dd>Tune detection models on construction site footage.</dd></div>
+            <div><dt>TensorRT</dt><dd>Run the models fast enough for live video.</dd></div>
+            <div><dt>Jetson</dt><dd>Process the video on a small device at the gate.</dd></div>
+          </dl>
+          <p class="fine">NVIDIA, DeepStream, Jetson, TAO and TensorRT are trademarks of NVIDIA Corporation. MachXel is an independent company.</p>
+        </div>
+        <div class="sectors product-sectors reveal">
+          <span class="label">Who it is for</span>
+          <div class="chips"><a href="industries#construction">First: construction companies</a><a href="industries#manufacturing">Next: warehouses and factories</a><a href="contact">Then: other gated premises</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="stage" data-hue="amber" data-scene="right" aria-label="Where it stands">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">Where it stands</span>
+          <h2 data-split>We are at the <em class="serif-it accent">planning stage.</em></h2>
+        </div>
+        <div class="steps">
+          <div class="step-row reveal">
+            <span class="n">01</span>
+            <div><div class="when">Now</div><h3>Plan</h3></div>
+            <p>Choose the first use case, the camera setup and the tools behind it.</p>
+            <span class="dur">in progress</span>
+          </div>
+          <div class="step-row reveal">
+            <span class="n">02</span>
+            <div><div class="when">Next</div><h3>Prototype</h3></div>
+            <p>Detect trucks and material on recorded gate video.</p>
+            <span class="dur">planned</span>
+          </div>
+          <div class="step-row reveal">
+            <span class="n">03</span>
+            <div><div class="when">Then</div><h3>Pilot</h3></div>
+            <p>Run it live on one construction site.</p>
+            <span class="dur">planned</span>
+          </div>
+          <div class="step-row reveal">
+            <span class="n">04</span>
+            <div><div class="when">After that</div><h3>First release</h3></div>
+            <p>Add more sites, daily reports and the ERP link.</p>
+            <span class="dur">planned</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec faq-sec" data-hue="teal" data-scene="center" aria-label="Common questions">
+      <div class="container faq-wrap">
+        <div class="section-head center">
+          <span class="kicker reveal">FAQ</span>
+          <h2 data-split>Questions about the product</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary><h3>When will it be ready?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>We have not set a date. The next step is a prototype, and we will share the timing once it works on real gate footage.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Will it work with my cameras?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>That is the plan. We want to add to cameras a site already has, and we will confirm which types work during the prototype.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Where will my video go?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>The design keeps full video with you. A small computer on site reads the video, and only the events go to your own cloud account.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Does it replace guards or managers?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>No. It reports what it saw, and your team decides what to do.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec cta-sec" data-hue="rose" data-scene="cta" aria-label="Ask about the pilot">
+      <div class="container">
+        <div class="has-bg cta-band glare reveal">
+          <div class="card-bg" aria-hidden="true"><img src="assets/img/office-960.webp" srcset="assets/img/office-480.webp 480w, assets/img/office-960.webp 960w, assets/img/office-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="960" height="641" loading="lazy" decoding="async" alt=""></div>
+          <span class="kicker">First pilot</span>
+          <h2 data-split>Have a gate and cameras? <em class="serif-it">Help shape it.</em></h2>
+          <p>We would like to run the first pilot on one construction site. Tell us what you need to see at your gate.</p>
+          <div class="row-cta">
+            <a href="contact#contactForm" class="btn btn--white btn--lg magnetic">Ask about the pilot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="mailto:info@machxel.com?subject=AI%20CCTV%20pilot" class="btn btn--dark btn--lg">Email us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="Footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./" class="brand brand--footer" aria-label="MachXel Technologies home">
+            <img src="assets/img/logo-light.png" srcset="assets/img/logo-light@2x.png 2x, assets/img/logo-light@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--light" width="144" height="56" loading="lazy">
+            <img src="assets/img/logo-dark.png" srcset="assets/img/logo-dark@2x.png 2x, assets/img/logo-dark@3x.png 3x" alt="MachXel Technologies" class="brand-logo brand-logo--dark" width="144" height="56" loading="lazy">
+          </a>
+          <p>An IT &amp; AI software company building enterprise systems, agentic AI, and modern products for ambitious businesses worldwide.</p>
+          <ul class="tag-line" aria-label="Technologies">
+            <li>SAP</li><li>Oracle</li><li>Agentic AI</li><li>LLM / RAG</li><li>K8s</li><li>React</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Company</h2>
+          <ul>
+            <li><a href="about">About us</a></li>
+            <li><a href="product">Our product</a></li>
+            <li><a href="industries">Industries</a></li>
+            <li><a href="work">Example builds</a></li>
+            <li><a href="./#process">Our process</a></li>
+            <li><a href="careers">Careers</a></li>
+            <li><a href="faq">FAQ</a></li>
+            <li><a href="contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Services</h2>
+          <ul>
+            <li><a href="erp-integration">ERP Integration</a></li>
+            <li><a href="agentic-ai">Agentic AI</a></li>
+            <li><a href="llm-genai-apps">LLM & GenAI Apps</a></li>
+            <li><a href="machine-learning">Machine Learning</a></li>
+            <li><a href="web-saas">Web & SaaS</a></li>
+            <li><a href="mobile-apps">Mobile Apps</a></li>
+            <li><a href="automation-rpa">Automation & RPA</a></li>
+            <li><a href="cloud-security">Cloud & Security</a></li>
+            <li><a href="ai-cctv-site-monitoring">AI CCTV & Site Monitoring</a></li>
+            <li><a href="cv-screening">CV Screening</a></li>
+            <li><a href="white-label-ai">White-label AI</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Connect</h2>
+          <ul>
+            
+            <li><a href="contact">Book a free 20-minute call</a></li>
+            <li><a href="mailto:info@machxel.com">info@machxel.com</a></li>
+            <li><a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer" aria-label="MachXel Technologies on LinkedIn (opens in a new tab)">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer-legal">MachXel Technologies SMC Pvt Limited · Registered in Pakistan · <a href="mailto:info@machxel.com">info@machxel.com</a> · <a href="https://www.linkedin.com/company/machxeltechnologies/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> MachXel Technologies SMC Pvt Limited. All rights reserved.</span>
+        <span class="time" data-clock aria-label="Local time in Pakistan">PKT (GMT+5)</span>
+        <button class="to-top magnetic" id="toTop">Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+  </div><!-- /.page -->
+  
+
+  <!-- Libraries (order matters: GSAP → ScrollTrigger → Lenis → site scripts) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="js/mx-ui.js" defer></script>
+</body>
+</html>

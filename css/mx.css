@@ -5763,3 +5763,196 @@ a:hover > .link-arrow svg,
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* =====================================================================
+   Product page (/product) + "What we are building" on the home page
+   ===================================================================== */
+.product-hero {
+  min-height: 0;
+  padding-top: calc(var(--hdr) + 4rem);
+}
+.product-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.product-hero h1 {
+  max-width: 11ch;
+  font-size: clamp(2.7rem, 5.6vw, 5.6rem);
+}
+.product-hero .hero-pill {
+  font-size: 13px;
+}
+.product-hero .hero-cta-row {
+  margin-top: 2.2rem;
+}
+.product-shot {
+  margin: 0;
+}
+.product-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-2);
+  border-radius: 28px;
+}
+.product-shot figcaption {
+  margin-top: 0.9rem;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.promises--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.product-anchor {
+  scroll-margin-top: 40px;
+}
+.record-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.record-grid h2 {
+  margin: 1.2rem 0 0;
+}
+.record-card {
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: linear-gradient(170deg, var(--card-a), var(--card-b));
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.record-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.record-table caption {
+  padding: 1.1rem 1.3rem;
+  text-align: left;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.record-table th,
+.record-table td {
+  padding: 0.95rem 1.3rem;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+.record-table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.record-table td:first-child {
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+.record-table .is-alert td {
+  background: color-mix(in srgb, var(--c-rose) 12%, transparent);
+}
+.facts.tech-facts > p {
+  margin: 0 0 1.2rem;
+  color: var(--soft);
+}
+.facts.tech-facts .fine {
+  margin: 1.2rem 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.product-sectors {
+  max-width: 860px;
+  margin-inline: auto;
+  border-top: 0;
+}
+.building-sec {
+  padding-bottom: 0;
+}
+.building-sec .row {
+  border-top: 0;
+  padding-block: 0;
+}
+.svc-note {
+  margin: 1.4rem 0 0;
+  color: var(--soft);
+}
+.svc-note a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* the button in the mobile menu keeps its own size instead of the large menu type */
+.mobile-menu-actions .btn {
+  justify-content: center;
+  padding: 1rem 1.6rem;
+  border-bottom: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+/* seven menu items: tighten before the menu button takes over */
+@media (max-width: 1340px) {
+  .header-book {
+    display: none;
+  }
+}
+@media (max-width: 1180px) {
+  .nav {
+    gap: 0;
+  }
+  .nav a {
+    padding-inline: 0.62rem;
+    font-size: 14.5px;
+  }
+}
+@media (max-width: 1000px) {
+  .nav a {
+    padding-inline: 0.42rem;
+    font-size: 14px;
+  }
+}
+@media (max-width: 900px) {
+  .product-hero-grid,
+  .record-grid,
+  .promises--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .record-card {
+    order: 1;
+  }
+}
+@media (max-width: 600px) {
+  .record-table {
+    min-width: 0;
+    font-size: 13px;
+  }
+  .record-table caption {
+    padding-inline: 0.9rem;
+  }
+  .record-table th,
+  .record-table td {
+    padding: 0.75rem 0.5rem;
+  }
+  .record-table th:first-child,
+  .record-table td:first-child {
+    padding-left: 0.9rem;
+    font-size: 12px;
+  }
+}
+@media (max-height: 740px) {
+  .mobile-menu {
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+  .mobile-menu a:not(.btn) {
+    padding-block: 0.7rem;
+    font-size: clamp(1.7rem, 7.5vw, 2.6rem);
+  }
+}

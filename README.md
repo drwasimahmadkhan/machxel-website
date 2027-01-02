@@ -29,7 +29,7 @@ The pipeline fails if the root pages are out of date with their sources.
 ## Files
 
 ```
-*.html               built pages (home, services hub, 11 service pages, industries, work, about,
+*.html               built pages (home, product, services hub, 11 service pages, industries, work, about,
                      careers, contact, faq, 404)
 src/pages/           page sources          src/img/   original photos (not uploaded)
 tools/               build script, settings, shared content (not uploaded)
